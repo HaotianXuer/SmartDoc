@@ -521,3 +521,41 @@ img.brand-mark { height: 38px; width: 38px; object-fit: cover; border-radius: 6p
   .hero-logo img { max-width: 340px; }
   .footer { break-inside: avoid; }
 }
+
+
+/* ---------- Data tables ---------- */
+
+.table-wrap { overflow-x: auto; max-width: 980px; margin: 0 auto; }
+
+table.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+}
+
+.tbl th, .tbl td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.tbl th { background: var(--bg-alt); font-size: 13px; font-weight: 600; }
+
+.tbl tr:last-child td { border-bottom: none; }
+
+.tbl td.num, .tbl th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.tbl code { font-family: var(--mono); font-size: 12.5px; }
+
+.sub-head {
+  margin: 48px 0 16px;
+  font-family: var(--serif);
+  font-size: 24px;
+  text-align: center;
+}
