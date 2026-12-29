@@ -225,6 +225,10 @@
       </div>
       <p class="arch-foot">Modular skills and pipelines · switchable models: Lite 4B · Turbo 35B-A3B · Pro 27B</p>
     </div>
+
+    <div class="stack" aria-label="Built with">
+      <span>PaperWeave</span><span>MinerU</span><span>PaddleOCR-VL</span><span>BM25</span><span>embeddings</span><span>RRF</span><span>DuckDB</span><span>Decimal</span><span>MiniCheck</span><span>mDeBERTa NLI</span><span>MCP</span>
+    </div>
   </div>
 </section>
 
@@ -452,6 +456,20 @@ curl -fsS -H "Authorization: Bearer $DOCUMENT_WORKSPACE_KEY" "$DOCUMENT_API/task
   </div>
 </section>
 
+
+<!-- ============ CTA ============ -->
+<section class="cta-band">
+  <div class="container">
+    <img class="cta-mark" src="assets/logo-mark.png" alt="" width="64" height="64">
+    <h2>Find it. Trust it. Keep it local.</h2>
+    <p>SmartDoc is open source. Stars, issues and pull requests are welcome.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/HaotianXuer/SmartDoc">View on GitHub</a>
+      <a class="btn btn-ghost" href="https://huggingface.co/htzhu/SmartDoc">Hugging Face</a>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="footer">
@@ -471,5 +489,45 @@ curl -fsS -H "Authorization: Bearer $DOCUMENT_WORKSPACE_KEY" "$DOCUMENT_API/task
   </div>
 </footer>
 
+
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var root = document.documentElement;
+  root.classList.add('js');
+
+  // scroll-reveal
+  var els = document.querySelectorAll('.section-head, .card, .steps li, .shot, .tbl, .arch, .code, .note, .stack, .cta-band .container > *');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
+  els.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+
+  // nav: shadow on scroll
+  var nav = document.querySelector('.nav');
+  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // nav: active link
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var byId = {};
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) byId[el.id] = a;
+  });
+  var navIo = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        links.forEach(function (a) { a.classList.remove('active'); });
+        byId[e.target.id].classList.add('active');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  Object.keys(byId).forEach(function (id) { navIo.observe(document.getElementById(id)); });
+})();
+</script>
 </body>
 </html>
