@@ -24,8 +24,7 @@
 </p>
 <p align="center"><sub>▶ <a href="https://haotianxuer.github.io/SmartDoc/#demo"><b>观看 2 分钟完整演示</b></a> &nbsp;·&nbsp; <a href="docs/assets/demo.mp4">demo.mp4</a></sub></p>
 
-![
-SmartDoc 回答论文问题，引用片段在原文页面上高亮](docs/assets/shot-qa.png)
+![SmartDoc 回答论文问题，引用片段在原文页面上高亮](docs/assets/shot-qa.png)
 
 ## 简介
 
@@ -134,6 +133,7 @@ bash root/dsh/start_docagent.sh
 
 说明：
 
+- 运行要求：Python 3.11+、Node.js 22（agent harness）和单张 GPU（参考部署为单卡 80 GB RTX 6000D，vLLM 推理）。
 - 脚本默认使用服务器目录（`/root/dsh`、`/auto-tmp`），请按自己的机器调整路径。
 - 模型权重不包含在本仓库中。
 - `docmodel.sh` 同一时间只在 GPU 上放一个模型，各档位用同一个端点对外服务，切换档位时其余组件不用改。

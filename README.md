@@ -24,8 +24,7 @@ Secure, trustworthy, and lightweight document intelligence — on your own hardw
 </p>
 <p align="center"><sub>▶ <a href="https://haotianxuer.github.io/SmartDoc/#demo"><b>Watch the 2-minute demo</b></a> &nbsp;·&nbsp; <a href="docs/assets/demo.mp4">demo.mp4</a></sub></p>
 
-![
-SmartDoc answering a question about a paper, with the cited passage highlighted on the source page](docs/assets/shot-qa.png)
+![SmartDoc answering a question about a paper, with the cited passage highlighted on the source page](docs/assets/shot-qa.png)
 
 ## Overview
 
@@ -134,6 +133,7 @@ bash root/dsh/start_docagent.sh
 
 Notes:
 
+- Requirements: Python 3.11+, Node.js 22 for the agent harness, and one GPU (the reference deployment runs on a single 80 GB RTX 6000D with vLLM).
 - The scripts assume the server layout (`/root/dsh`, `/auto-tmp`). Adjust the paths for your machine.
 - Model weights are not included in this repository.
 - `docmodel.sh` keeps one model on the GPU at a time and serves every tier under the same endpoint, so the rest of the stack does not change when you switch tiers.
