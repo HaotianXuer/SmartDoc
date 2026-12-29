@@ -18,8 +18,11 @@
 </div>
 
 <p align="center">
-  <video src="https://haotianxuer.github.io/SmartDoc/assets/demo.mp4" poster="https://haotianxuer.github.io/SmartDoc/assets/poster.png" controls muted playsinline width="100%"></video>
+  <a href="https://haotianxuer.github.io/SmartDoc/#demo">
+    <img src="docs/assets/demo-preview.gif" alt="SmartDoc 演示——带引用的回答" width="100%">
+  </a>
 </p>
+<p align="center"><sub>▶ <a href="https://haotianxuer.github.io/SmartDoc/#demo"><b>观看 2 分钟完整演示</b></a> &nbsp;·&nbsp; <a href="docs/assets/demo.mp4">demo.mp4</a></sub></p>
 
 ![
 SmartDoc 回答论文问题，引用片段在原文页面上高亮](docs/assets/shot-qa.png)
