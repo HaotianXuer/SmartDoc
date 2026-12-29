@@ -17,7 +17,12 @@ Secure, trustworthy, and lightweight document intelligence — on your own hardw
 
 </div>
 
-![SmartDoc answering a question about a paper, with the cited passage highlighted on the source page](docs/assets/shot-qa.png)
+<p align="center">
+  <video src="https://haotianxuer.github.io/SmartDoc/assets/demo.mp4" poster="https://haotianxuer.github.io/SmartDoc/assets/poster.png" controls muted playsinline width="100%"></video>
+</p>
+
+![
+SmartDoc answering a question about a paper, with the cited passage highlighted on the source page](docs/assets/shot-qa.png)
 
 ## Overview
 

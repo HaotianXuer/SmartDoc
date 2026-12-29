@@ -17,7 +17,12 @@
 
 </div>
 
-![SmartDoc 回答论文问题，引用片段在原文页面上高亮](docs/assets/shot-qa.png)
+<p align="center">
+  <video src="https://haotianxuer.github.io/SmartDoc/assets/demo.mp4" poster="https://haotianxuer.github.io/SmartDoc/assets/poster.png" controls muted playsinline width="100%"></video>
+</p>
+
+![
+SmartDoc 回答论文问题，引用片段在原文页面上高亮](docs/assets/shot-qa.png)
 
 ## 简介
 
