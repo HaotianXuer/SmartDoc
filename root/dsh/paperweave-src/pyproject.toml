@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paperweave"
+version = "0.4.3"
+description = "The hallucination-proof research paper engine with autonomous hardware adaptation, coordinate-level evidence provenance, and benchmark synthesis for AI agents and scientists."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "PaperWeave contributors"}]
+requires-python = ">=3.10"
+dependencies = [
+  "jsonschema>=4.23",
+]
+keywords = ["research", "papers", "corpus", "MinerU", "literature-review"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.urls]
+Homepage = "https://github.com/nihalgupta84/paperweave"
+Documentation = "https://github.com/nihalgupta84/paperweave#install-and-run-from-pypi"
+Issues = "https://github.com/nihalgupta84/paperweave/issues"
+Source = "https://github.com/nihalgupta84/paperweave"
+Changelog = "https://github.com/nihalgupta84/paperweave/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+pdf = [
+  "PyMuPDF>=1.24",
+  "pypdf>=5",
+]
+full = [
+  "PyMuPDF>=1.24",
+  "pypdf>=5",
+  "tqdm>=4.66",
+  "rich>=13.7",
+  "mineru[pipeline]>=3.4.0,<4",
+]
+dev = [
+  "build>=1.2",
+  "pre-commit>=3.7",
+  "ruff==0.5.0",
+  "twine>=5.1",
+]
+
+[project.scripts]
+paperweave = "corpus_converter.cli:main"
+corpus-converter = "corpus_converter.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["corpus_converter*"]
+
+[tool.setuptools.package-data]
+corpus_converter = ["schemas/*.json", "taxonomies/**/*.json"]

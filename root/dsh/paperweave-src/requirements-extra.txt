@@ -1,0 +1,9 @@
+# Compatibility install file. The canonical dependency definitions live in
+# pyproject.toml. From a checkout, prefer:
+#
+#   uv pip install -e .
+#   uv pip install -e ".[pdf]"
+#   uv pip install -e ".[full]"
+#
+# Keep this file for older workflows that already reference it.
+-e .[full]

@@ -1,0 +1,9 @@
+flow_id: legal-qa
+domain: legal
+function: qa
+description: 法律文档问答：条款原文为唯一依据，交叉引用逐条回查。
+nodes:
+  - {id: qa, op: qa.task}
+options:
+  review_all: true
+metrics: [text_coverage, statements, verification_rejections, issues]

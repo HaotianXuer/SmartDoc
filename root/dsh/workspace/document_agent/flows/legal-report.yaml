@@ -1,0 +1,14 @@
+flow_id: legal-report
+domain: legal
+function: report
+description: 法律文档报告：按条款结构摘要、定义与交叉引用，逐句引原文。
+nodes:
+  - {id: generate, op: report.generate}
+  - {id: verify, op: provenance.verify, needs: [generate]}
+options:
+  skip_sections: ["^目录$", "^table of contents$"]
+  max_sections: 16
+  section_tokens: 7000
+  min_section_tokens: 20
+  verify: true
+metrics: [citation_coverage, quote_integrity, sections_with_claims, claims_dropped, seconds]

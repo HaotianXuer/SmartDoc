@@ -1,0 +1,14 @@
+flow_id: finance-report
+domain: finance
+function: report
+description: 财报报告：按章节抽取指标结论，原始表格整块保留，生成可溯源 Markdown。
+nodes:
+  - {id: generate, op: report.generate}
+  - {id: verify, op: provenance.verify, needs: [generate]}
+options:
+  skip_sections: ["^目录$", "^disclaimer", "^法律声明$", "^审计报告$"]
+  max_sections: 14
+  section_tokens: 7000
+  min_section_tokens: 25
+  verify: true
+metrics: [citation_coverage, quote_integrity, sections_with_claims, claims_dropped, seconds]

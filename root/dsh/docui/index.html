@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文档智能体 · Document Agent</title>
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo">文</span>
+      <div>
+        <b>文档智能体</b>
+        <small>Document Agent</small>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-view="dashboard" class="active"><span class="ico">◈</span>概览</button>
+      <button data-view="docs"><span class="ico">▤</span>文档解析</button>
+      <button data-view="graph"><span class="ico">⬡</span>知识图谱</button>
+      <button data-view="qa"><span class="ico">⌕</span>文档问答</button>
+      <button data-view="report"><span class="ico">▦</span>报告生成</button>
+      <button data-view="audit"><span class="ico">≡</span>审计与运行时</button>
+    </nav>
+    <div class="side-foot">
+      <div class="runtime" id="runtimePill">运行时加载中…</div>
+      <div class="small faint">workspace · web</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumbs" id="viewTitle">概览</div>
+      <div class="top-right">
+        <label class="model-pick" title="问答 / 报告 / 图谱使用的模型">
+          <span>模型</span>
+          <select id="modelPick" class="select" disabled><option>载入中…</option></select>
+        </label>
+        <button class="chip" id="activeDocChip" title="点击前往文档解析">未选中文档</button>
+      </div>
+    </header>
+    <div class="content">
+      <section class="view active" id="view-dashboard"></section>
+      <section class="view" id="view-docs"></section>
+      <section class="view" id="view-graph"></section>
+      <section class="view" id="view-qa"></section>
+      <section class="view" id="view-report"></section>
+      <section class="view" id="view-audit"></section>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

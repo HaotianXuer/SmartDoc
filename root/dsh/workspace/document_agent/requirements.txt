@@ -1,0 +1,7 @@
+fastapi
+httpx
+pillow
+pypdf
+pymupdf==2.1
+transformers
+uvicorn

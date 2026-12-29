@@ -1,0 +1,10 @@
+flow_id: paper-qa
+domain: paper
+function: qa
+description: 论文问答：全量原文阅读、逐条证据校验，回答附页码与原文引文。
+nodes:
+  - {id: qa, op: qa.task}
+options:
+  review_all: false
+  dimensions: []
+metrics: [text_coverage, statements, verification_rejections, issues]

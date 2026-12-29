@@ -1,0 +1,35 @@
+[storage]
+data_dir = "../document-agent-data"
+max_upload_bytes = 268435456
+
+[model]
+endpoint = "${DOCUMENT_MODEL_ENDPOINT}"
+model_id = "${DOCUMENT_MODEL_ID}"
+tokenizer_path = "${DOCUMENT_TOKENIZER_PATH}"
+api_key_env = "DOCUMENT_MODEL_API_KEY"
+model_context = 65536
+target_context = 65536
+framework_context = 65536
+effective_context = 8192
+output_tokens = 3072
+safety_tokens = 128
+template_kwargs = { enable_thinking = false }
+vision = false
+stream = true
+model_revision = ""
+cache_evidence = false
+
+[scheduler]
+max_concurrent_workers = 3
+max_inflight_tokens = 24576
+max_retries = 2
+max_repair_rounds = 2
+max_repair_jobs = 24
+max_task_requests = 4096
+request_timeout = 300
+
+[parser]
+paperweave = "${DOCUMENT_PAPERWEAVE}"
+mineru = "${DOCUMENT_MINERU}"
+parser_device = "gpu"
+parser_timeout = 1800

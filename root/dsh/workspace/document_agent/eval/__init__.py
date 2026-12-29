@@ -1,0 +1,1 @@
+"""Reproducible document-agent evaluation."""

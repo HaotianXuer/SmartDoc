@@ -1,0 +1,23 @@
+# Home-level patch layer for every dsh profile (AutoDL 单卡部署)。
+# 模型：Qwen3.5-35B-A3B FP8（vLLM，127.0.0.1:8010，单卡 RTX 6000D）。
+# 其他模型未常驻；要用时先 bash /auto-tmp/scripts/serve_qwen.sh 27b-int4 / 4b-int4。
+- id: llm-pi-ai
+  config:
+    providers:
+      local-vllm:
+        displayName: Local vLLM (35B-A3B FP8, :8010)
+        apiKeyEnv: VLLM_API_KEY
+        api: openai-completions
+        baseURL: http://127.0.0.1:8010/v1
+        compat:
+          thinkingFormat: qwen-chat-template
+        models:
+          - id: qwen3.5-35b-a3b
+            name: Qwen3.5-35B-A3B (local FP8)
+            contextWindow: 65536
+            maxTokens: 16384
+            input: [text, image]
+- id: agent-default-model
+  config:
+    provider: local-vllm
+    model: qwen3.5-35b-a3b

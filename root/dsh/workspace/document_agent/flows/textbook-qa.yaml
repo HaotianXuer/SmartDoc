@@ -1,0 +1,9 @@
+flow_id: textbook-qa
+domain: textbook
+function: qa
+description: 教科书问答：全量阅读、定义与习题语境一并纳入证据。
+nodes:
+  - {id: qa, op: qa.task}
+options:
+  review_all: false
+metrics: [text_coverage, statements, verification_rejections, issues]

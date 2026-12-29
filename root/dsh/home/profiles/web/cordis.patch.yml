@@ -1,0 +1,14 @@
+- id: ui-settings-general
+  name: "@deepseek-ai/dsh-client-ui-settings-general"
+  config:
+    welcomeNoticeVersion: 2026-09-28.1
+- id: agent-default-model
+  config:
+    provider: local-vllm
+    model: qwen3.5-35b-a3b
+- insert:
+    - id: document-agent-bridge
+      name: /root/dsh/dsh-document-bridge.mjs
+      config:
+        endpoint: http://127.0.0.1:8791
+        workspace: web

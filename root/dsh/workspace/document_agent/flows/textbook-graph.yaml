@@ -1,0 +1,10 @@
+flow_id: textbook-graph
+domain: textbook
+function: graph
+description: 教科书知识图谱：章节树、定义、公式块与跨章引用。
+nodes:
+  - {id: graph, op: graph.build, config: {llm_sections: 8, profile: small}}
+options:
+  llm_sections: 8
+  profile: small
+metrics: [node_total, edge_total, entities, relations, rejected]

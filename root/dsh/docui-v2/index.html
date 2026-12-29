@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocAgent</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="v2.css">
+</head>
+<body>
+
+<aside class="side" id="side"></aside>
+
+<main class="main">
+  <section class="center">
+    <div class="topbar">
+      <div class="task-title" id="taskTitle"></div>
+      <div class="seg mode-seg" id="modeSeg"></div>
+      <div class="top-tools"><button id="btnPanel" class="on"></button></div>
+    </div>
+    <div class="domain-strip" id="domainStrip"></div>
+    <div class="scroll" id="scroll"><div class="col" id="content"></div></div>
+    <div class="composer-wrap" id="composerWrap">
+      <div class="composer">
+        <textarea id="input" rows="1"></textarea>
+        <div class="ctool">
+          <button class="cbtn round" id="btnPlus"></button>
+          <button class="cbtn" id="btnClip"></button>
+          <button class="net" id="btnNet"></button>
+          <span class="sp"></span>
+          <button class="model" id="btnModel"></button>
+          <button class="send" id="btnSend" disabled></button>
+        </div>
+      </div>
+      <div class="foot" id="foot"></div>
+    </div>
+  </section>
+  <div class="pane-divider" id="panelDivider" role="separator" aria-orientation="vertical" aria-controls="panel" tabindex="0"></div>
+  <aside class="panel" id="panel">
+    <div class="phead"><div class="seg" id="seg"></div></div>
+    <div class="pbody" id="pbody"></div>
+  </aside>
+</main>
+
+<input type="file" id="file" hidden multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.md,.png,.jpg,.jpeg">
+<div class="tip" id="tip"></div>
+<div class="mask" id="mask"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+<script src="vendor/markdown-it/markdown-it.min.js"></script>
+<script src="data.js"></script>
+<script src="data-en.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

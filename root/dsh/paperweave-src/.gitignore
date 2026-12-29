@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+env/
+*.conda
+*.egg-info/
+build/
+dist/
+
+# Logs and runtime output
+logs/
+*.log
+nohup.out
+*.pid
+
+# Local corpus outputs (do NOT commit corpus data)
+raw_pdfs/
+downloaded/
+mineru_raw/
+mineru_batch_raw/
+extracted/
+manifests/
+tmp/
+tmp_one_pdf/
+filelists/
+outputs/
+workspaces/
+
+# Large research artifacts
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.tiff
+*.bmp
+
+# Keep project docs/scripts/examples/schemas
+!README.md
+!.gitignore
+!scripts/
+!examples/
+!schemas/
+!scripts/*.py
+!scripts/*.sh
+!examples/*.sh
+!examples/*.json
+!examples/sample_output/
+!examples/sample_output/manifests/
+!examples/sample_output/manifests/*.jsonl
+!schemas/*.json
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

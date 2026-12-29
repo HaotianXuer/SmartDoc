@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文档智能体栈 · 评测 / 工具 / 流程</title>
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#1a2230; --muted:#5b6676;
+  --line:#e3e7ee; --accent:#0f766e; --accent-soft:#e6f4f1;
+  --warn:#9a3412; --warn-soft:#fff3e8; --blue:#1d4ed8; --blue-soft:#eef3ff;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f131a; --panel:#161c26; --ink:#e6ebf3; --muted:#9aa7b8;
+    --line:#263041; --accent:#5eead4; --accent-soft:#10312e;
+    --warn:#fdba74; --warn-soft:#2a1c10; --blue:#93c5fd; --blue-soft:#111c33;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--sans)}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
+header{padding:18px 0 10px}
+h1{font-size:26px;line-height:1.25;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 26px;position:sticky;top:0;
+  background:var(--bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--line)}
+nav a{color:var(--muted);text-decoration:none;font-size:13px;padding:5px 10px;border:1px solid var(--line);
+  border-radius:999px;background:var(--panel)}
+nav a:hover{color:var(--accent);border-color:var(--accent)}
+section{margin:34px 0 0}
+h2{font-size:19px;margin:0 0 6px;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0 0 14px;font-size:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-size:21px;letter-spacing:-.02em}
+.kpi span{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600;background:var(--bg);position:sticky;top:0}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--accent-soft)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mono{font-family:var(--mono);font-size:12.5px}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);
+  color:var(--muted);white-space:nowrap}
+.tag.smart{background:var(--blue-soft);color:var(--blue);border-color:transparent}
+.tag.ours{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.tag.cand{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+table.matrix{min-width:900px}
+.matrix th.c,.matrix td.c{text-align:center;width:52px}
+.matrix td.yes{color:var(--accent);font-weight:700}
+.matrix td.no{color:var(--muted)}
+.sample{margin:10px 0 2px;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+.sample-h{font-size:12px;color:var(--muted);padding:7px 10px;border-bottom:1px solid var(--line);background:var(--bg)}
+.sample pre{margin:0;padding:10px 12px;font-family:var(--mono);font-size:11.5px;line-height:1.55;
+  overflow:auto;max-height:300px;white-space:pre-wrap;word-break:break-word}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 12px;border-radius:0 8px 8px 0;
+  font-size:13px;color:var(--ink);margin:12px 0}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+h3{font-size:14px;margin:18px 0 8px;color:var(--muted);font-weight:600}
+.flow{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.row{display:grid;grid-template-columns:76px 1.1fr 1.6fr 1.3fr;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .ph{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.row .nm{font-weight:600}
+.row .tl{font-size:12.5px}
+.row .out{font-size:12.5px;color:var(--muted)}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:11.5px;background:var(--bg);border:1px solid var(--line);
+  padding:1px 6px;border-radius:6px}
+/* demo */
+.demo{display:grid;grid-template-columns:360px 1fr;gap:16px}
+@media (max-width:860px){.demo{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}
+  .row{grid-template-columns:60px 1fr}.row .out{grid-column:1/-1}.row .tl{grid-column:1/-1}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.drop{border:1.5px dashed var(--line);border-radius:10px;padding:18px;text-align:center;color:var(--muted);
+  cursor:pointer;transition:.15s}
+.drop:hover,.drop.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.drop input{display:none}
+.files{list-style:none;padding:0;margin:10px 0 0;font-size:12.5px}
+.files li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line)}
+button{border:0;border-radius:8px;padding:9px 14px;font:inherit;font-size:13px;cursor:pointer;
+  background:var(--accent);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 10px;
+  font:inherit;font-size:13.5px;background:var(--bg);color:var(--ink);resize:vertical}
+textarea{min-height:84px}
+.field{margin:12px 0}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.status{font-size:12px;color:var(--muted)}
+.status.err{color:var(--warn)}
+.answer{white-space:pre-wrap;font-size:14.5px;line-height:1.75}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.steps{display:grid;gap:8px;margin-top:12px}
+.step{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+.step>summary{display:flex;gap:10px;align-items:center;padding:10px 12px;cursor:pointer;list-style:none;font-size:13px}
+.step>summary::-webkit-details-marker{display:none}
+.step .idx{font-family:var(--mono);color:var(--muted);font-size:11px;min-width:22px}
+.step .node{font-weight:600}
+.step .ms{margin-left:auto;color:var(--muted);font-family:var(--mono);font-size:11.5px}
+.step .body{padding:0 12px 12px;border-top:1px solid var(--line)}
+.step pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;
+  font-family:var(--mono);font-size:11.5px;line-height:1.5;max-height:360px;white-space:pre-wrap;word-break:break-word}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+.sec-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.small{font-size:12px;color:var(--muted)}
+.ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-top:8px}
+.ev .card{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;background:var(--bg)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>文档智能体栈：模型评测 · 工具地图 · 流程</h1>
+  <p class="sub">SciDoc blind 220 · 8 环节工具 · SmartDoc 16 工具 · combine_agent 实链路 · 解析 PaperWeave 0.4.3 + MinerU 3.4.5 · 2026-12-03</p>
+</header>
+
+<nav>
+  <a href="#models">1 模型与量化</a>
+  <a href="#tools">2 工具分组</a>
+  <a href="#flow">3 完整流程</a>
+  <a href="#demo">4 Demo</a>
+</nav>
+
+<!-- ============================ 1 ============================ -->
+<section id="models">
+  <h2>1. 模型与量化：原生 vs 格式过滤后</h2>
+  <p class="lead">220 题盲测，全页图直读。按参数量从小到大、同尺寸按 BF16 → INT8 → INT4 / NVFP4 排序。</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>220</b><span>题（100/20/20/80）</span></div>
+    <div class="kpi"><b>10</b><span>个本地模型</span></div>
+    <div class="kpi"><b>94.55%</b><span>27B BF16 原生最高</span></div>
+    <div class="kpi"><b>80.28%</b><span>4B INT4 过滤后</span></div>
+  </div>
+
+  <div class="panel">
+    <table>
+      <thead><tr>
+        <th>尺寸</th><th>模型</th><th>量化</th>
+        <th class="num">原生准确率</th><th class="num">过滤后准确率</th><th class="num">差值</th>
+        <th class="num">合法 JSON</th><th class="num">E-F1</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>0.8B</td><td>Qwen3.5-0.8B</td><td><span class="tag">BF16</span></td>
+          <td class="num">32.27%</td><td class="num">50.39%<div class="bar"><i style="width:50.4%"></i></div></td><td class="num">+18.12</td><td class="num">129</td><td class="num">0.229</td></tr>
+        <tr><td>2B</td><td>Qwen3.5-2B</td><td><span class="tag">BF16</span></td>
+          <td class="num">56.36%</td><td class="num">64.92%<div class="bar"><i style="width:64.9%"></i></div></td><td class="num">+8.56</td><td class="num">191</td><td class="num">0.308</td></tr>
+        <tr><td>4B</td><td>Qwen3.5-4B</td><td><span class="tag">BF16</span></td>
+          <td class="num">62.73%</td><td class="num">80.23%<div class="bar"><i style="width:80.2%"></i></div></td><td class="num">+17.50</td><td class="num">172</td><td class="num">0.417</td></tr>
+        <tr><td>4B</td><td>Qwen3.5-4B-INT8-W8A8</td><td><span class="tag">INT8</span></td>
+          <td class="num">60.45%</td><td class="num">79.64%<div class="bar"><i style="width:79.6%"></i></div></td><td class="num">+19.19</td><td class="num">167</td><td class="num">0.409</td></tr>
+        <tr><td>4B</td><td>Qwen3.5-4B-INT4-W4A16</td><td><span class="tag">INT4</span></td>
+          <td class="num">51.82%</td><td class="num">80.28%<div class="bar"><i style="width:80.3%"></i></div></td><td class="num">+28.46</td><td class="num">142</td><td class="num">0.356</td></tr>
+        <tr><td>9B</td><td>Qwen3.5-9B</td><td><span class="tag">BF16</span></td>
+          <td class="num">36.82%</td><td class="num">88.04%<div class="bar"><i style="width:88%"></i></div></td><td class="num">+51.22</td><td class="num">92</td><td class="num">0.260</td></tr>
+        <tr><td>27B</td><td>Qwen3.8-27B</td><td><span class="tag">BF16</span></td>
+          <td class="num">94.55%</td><td class="num">94.55%<div class="bar"><i style="width:94.6%"></i></div></td><td class="num">0.00</td><td class="num">220</td><td class="num">0.600</td></tr>
+        <tr><td>27B</td><td>Qwen3.8-27B-NVFP4-DFlash2</td><td><span class="tag">NVFP4</span></td>
+          <td class="num">91.82%</td><td class="num">92.66%<div class="bar"><i style="width:92.7%"></i></div></td><td class="num">+0.84</td><td class="num">218</td><td class="num">0.594</td></tr>
+        <tr><td>35B</td><td>Qwen3.5-35B-A3B</td><td><span class="tag">BF16</span></td>
+          <td class="num">5.45%</td><td class="num">92.31%<div class="bar"><i style="width:92.3%"></i></div></td><td class="num">+86.86</td><td class="num">13</td><td class="num">0.110</td></tr>
+        <tr><td>35B</td><td>Qwen3.5-35B-A3B-INT8-W8A8</td><td><span class="tag">INT8</span></td>
+          <td class="num">10.00%</td><td class="num">91.67%<div class="bar"><i style="width:91.7%"></i></div></td><td class="num">+81.67</td><td class="num">24</td><td class="num">0.147</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <b>口径：</b>原生 = 固定分母 220，格式失败计 Technical Failure；过滤后 = 只对合法 JSON 行计分，分母是该模型合法条数。
+    过滤后是诊断，不是正式分。
+  </div>
+  <div class="note warn">
+    <b>读法：</b>27B 几乎不受格式影响；35B/9B 的原生低分主要来自大量散文输出，不是知识差；4B INT4 知识几乎无损，损失集中在格式合规率（142/220）。
+  </div>
+</section>
+
+<!-- ============================ 2 ============================ -->
+<section id="tools">
+  <h2>2. 工具分组：候选、SmartDoc、选用</h2>
+  <p class="lead">按功能组分类；输出拆成子项，<span class="yes">✓</span> = 原生支持，<span class="no">—</span> = 不支持。<span class="tag cand">候选</span> = tools.zip 调研；<span class="tag smart">SmartDoc</span> = 已接入 Harness 的产品工具；<span class="tag ours">选用</span> = <b>该功能组正式链路实际使用的工具</b>。每组可以不止一个选用（如核验是分层链）；解析组只有一个版本：<b>PaperWeave 0.4.3 + MinerU 3.4.5</b>，其余解析工具/版本均为候选。</p>
+  <div class="note"><b>正式链路一览（每组标“选用”的就是正式版实际用的）：</b>解析 <span class="mono">PaperWeave 0.4.3 + MinerU 3.4.5</span> · 检索 <span class="mono">navigation.hybrid</span> · 精读 <span class="mono">reader</span> · 计算 <span class="mono">DuckDB</span> · 核验 <span class="mono">lexical → MiniCheck（默认）/ mDeBERTa（备选）→ verification → llm.verify（残余 uncertain）→ citation_check</span> · 记忆/接入 <span class="mono">session + compaction + trace</span> / <span class="mono">MCP + vLLM</span>。</div>
+
+  <h3>2.1 解析与结构</h3>
+  <div class="panel"><table class="matrix">
+    <thead><tr><th>工具</th><th>来源</th>
+      <th class="c">页文本</th><th class="c">章节树</th><th class="c">表格</th><th class="c">坐标</th><th class="c">图表资产</th><th class="c">字段/类型</th>
+      <th>使用场景</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">PaddleOCR-VL-1.6</td><td><span class="tag cand">候选</span></td>
+        <td class="c yes">✓</td><td class="c no">—</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c no">—</td><td>扫描件、复杂版面、中文 PDF</td></tr>
+      <tr><td class="mono">PaperWeave 0.4.3 + MinerU 3.4.5</td><td><span class="tag ours">选用</span></td>
+        <td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c no">—</td><td><b>正式解析链</b>：上传与语料构建的最全结构（章节、跨页表、表注图注）</td></tr>
+      <tr><td class="mono">MinerU 4.x</td><td><span class="tag cand">候选升级</span></td>
+        <td class="c yes">✓</td><td class="c no">—</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c no">—</td><td>候选升级；正式链当前由 PaperWeave 以 3.4.5 调起</td></tr>
+      <tr><td class="mono">Docling</td><td><span class="tag cand">候选</span></td>
+        <td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c no">—</td><td>PDF/Office 统一解析、标题树</td></tr>
+      <tr><td class="mono">PyMuPDF</td><td><span class="tag cand">候选（网页快速）</span></td>
+        <td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c no">—</td><td class="c no">—</td><td>8902 Demo 的快速解析（非正式链），生成 PaperWeave 兼容 blocks</td></tr>
+      <tr><td class="mono">doc_list / doc_parse / doc_outline</td><td><span class="tag smart">SmartDoc</span></td>
+        <td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td>允许目录内 PDF/TXT/MD 的发现与解析</td></tr>
+      <tr><td class="mono">doc_fields / doc_type_profile</td><td><span class="tag smart">SmartDoc</span></td>
+        <td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td>论文指标、财报金额、法律条款的候选定位</td></tr>
+    </tbody>
+  </table>
+  <div class="sample"><div class="sample-h">输出样例 · PaperWeave + MinerU 3.4.5（paperweave-trial / OC-SORT）</div>
+<pre>{"block_id": "blk_1474697cd92bac3b80da", "type": "text", "heading_level": 1,
+ "page_index": 0, "section_path": [],
+ "text": "Observation-Centric SORT: Rethinking SORT for Robust Multi-Object Tracking",
+ "bbox": [218.0, 130.0, 751.0, 175.0],
+ "source": {"parser": "mineru", "parser_version": "3.4.5",
+            "source_file": "..._content_list.json", "source_index": 0}}
+
+{"block_id": "blk_74b8aedeeca2f5fed61b", "type": "table", "page_index": 6,
+ "bbox": [168.0, 107.0, 799.0, 273.0],
+ "source": {"parser": "mineru", "parser_version": "3.4.5", ...}}
+  → cells: row_label=OC-SORT, header=HOTA↑, value=54.6</pre></div>
+  </div>
+
+  <h3>2.2 检索与召回</h3>
+  <div class="panel"><table class="matrix">
+    <thead><tr><th>工具</th><th>来源</th>
+      <th class="c">段落命中</th><th class="c">章节聚合</th><th class="c">页码</th><th class="c">语义向量</th><th class="c">重排</th><th class="c">持久索引</th>
+      <th>使用场景</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">bm25s + jieba</td><td><span class="tag cand">候选</span></td>
+        <td class="c yes">✓</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td>关键词明确、中文需分词</td></tr>
+      <tr><td class="mono">Qwen3-Embedding-0.6B + sqlite-vec</td><td><span class="tag cand">候选</span></td>
+        <td class="c yes">✓</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c no">—</td><td class="c yes">✓</td><td>同义词、跨语言、语义召回</td></tr>
+      <tr><td class="mono">ColQwen2</td><td><span class="tag cand">候选</span></td>
+        <td class="c yes">✓</td><td class="c no">—</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c no">—</td><td class="c yes">✓</td><td>图表密集、扫描页</td></tr>
+      <tr><td class="mono">bge-reranker-v2-m3</td><td><span class="tag cand">候选</span></td>
+        <td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c no">—</td><td>BM25 召回后精排</td></tr>
+      <tr><td class="mono">doc_search</td><td><span class="tag smart">SmartDoc</span></td>
+        <td class="c yes">✓</td><td class="c no">—</td><td class="c yes">✓</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td>产品内项目级 BM25（查询时建索引）</td></tr>
+      <tr><td class="mono">navigation.hybrid</td><td><span class="tag ours">选用</span></td>
+        <td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td>FTS5/BM25 + 术语改写 +（可选）bge-m3 + RRF</td></tr>
+    </tbody>
+  </table>
+  <div class="sample"><div class="sample-h">输出样例 · navigation.hybrid（OC-SORT / DanceTrack 问题）</div>
+<pre>{"backend": "python-bm25", "dense_status": "disabled",
+ "search_queries": ["HOTA", "OC-SORT", "DanceTrack", "Table"],
+ "arms": {"bm25": 26, "rare_term": 1},
+ "candidates": [{"title": "5.2. Benchmark Results",
+   "path": ["Observation-Centric SORT...", "5. Experiments", "5.2. Benchmark Results"],
+   "score": 0.042794, "hits": 9, "tokens": 6386,
+   "matched_terms": ["hota", "oc-sort", "dancetrack", "table"]}]}</pre></div>
+  </div>
+
+  <h3>2.3 精读、表格与视觉</h3>
+  <div class="panel"><table class="matrix">
+    <thead><tr><th>工具</th><th>来源</th>
+      <th class="c">原句引用</th><th class="c">表格行列</th><th class="c">图表读数</th><th class="c">公式</th><th class="c">页码</th><th class="c">坐标/单元格</th>
+      <th>使用场景</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">pdfplumber / PyMuPDF / Camelot</td><td><span class="tag cand">候选</span></td>
+        <td class="c no">—</td><td class="c yes">✓</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c yes">✓</td><td>文字层表格；Camelot 带准确率</td></tr>
+      <tr><td class="mono">PaddleOCR TableRecognitionV2</td><td><span class="tag cand">候选</span></td>
+        <td class="c no">—</td><td class="c yes">✓</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td>图片/扫描件表格（SLANet_plus）</td></tr>
+      <tr><td class="mono">PyMuPDF crop + Qwen3.5-4B VLM</td><td><span class="tag cand">候选</span></td>
+        <td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c no">—</td><td class="c yes">✓</td><td class="c yes">✓</td><td>图表数值、局部细节复核</td></tr>
+      <tr><td class="mono">PP-Chart2Table / PP-FormulaNet</td><td><span class="tag cand">候选</span></td>
+        <td class="c no">—</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c no">—</td><td class="c no">—</td><td>图表→数据、公式→LaTeX</td></tr>
+      <tr><td class="mono">doc_read_page / doc_read_section / doc_tables</td><td><span class="tag smart">SmartDoc</span></td>
+        <td class="c yes">✓</td><td class="c yes">✓</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c no">—</td><td>产品内原文取证（单次 ≤3 页）</td></tr>
+      <tr><td class="mono">reader</td><td><span class="tag ours">选用</span></td>
+        <td class="c yes">✓</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c no">—</td><td>逐句证据（claim=原句）；表格证据由 2.4 的 DuckDB 产生</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>为什么 2.3 只用 reader：</b>它负责“读原文取证据”，每条 claim 都是原句，带 <span class="mono">block_id</span> 和页码，能逐句回查。表格不归它读，统一交给 2.4 的 DuckDB；图/公式读数才用候选 VLM / FormulaNet。</div>
+  <div class="sample"><div class="sample-h">输出样例 · reader（证据）+ 2.4 DuckDB（表格）</div>
+<pre>{"tag": "E1", "doc_id": "doc_2b5453384ed60b6e", "page": 5,
+ "block_id": "blk_8e8c254321ae48eeb6cf", "verification": "verbatim",
+ "claim": "We report OC-SORT’s performance on MOT17 and MOT20 in Table 1 and Table 2 ..."}
+
+{"row_label": "OC-SORT", "header": "HOTA↑", "value": "54.6",
+ "table_id": "doc_2b5453384ed60b6e:t3", "page": 6,
+ "caption": "Table 3. Results on DanceTrack test set."}</pre></div>
+  </div>
+
+  <h3>2.4 计算</h3>
+  <div class="panel"><table class="matrix">
+    <thead><tr><th>工具</th><th>来源</th>
+      <th class="c">算式结果</th><th class="c">SQL/聚合</th><th class="c">操作数</th><th class="c">来源页码</th><th class="c">隔离/只读</th>
+      <th>使用场景</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">numexpr</td><td><span class="tag cand">候选</span></td>
+        <td class="c yes">✓</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td>小规模算术</td></tr>
+      <tr><td class="mono">DuckDB</td><td><span class="tag ours">选用</span></td>
+        <td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td>由 duckdb_tool 封装；llm_plan 请求 table_lookup / table_difference 时执行，返回操作数、算式、表/页来源</td></tr>
+      <tr><td class="mono">jupyter_client + llm-sandbox</td><td><span class="tag cand">候选</span></td>
+        <td class="c yes">✓</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td>容器隔离的复杂计算</td></tr>
+      <tr><td class="mono">calculate</td><td><span class="tag smart">SmartDoc</span></td>
+        <td class="c yes">✓</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td>产品内受限算术（AST 白名单）</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>为什么 2.4 选 DuckDB：</b>主模型 <span class="mono">llm_plan</span> 先判断要不要算，再把 <span class="mono">table_lookup</span> / <span class="mono">table_difference</span> 交给 DuckDB；只读、参数化、单条查询，返回操作数、算式、表/页来源。numexpr 只能算小算术；sandbox 能跑任意 Python 但边界大；SmartDoc <span class="mono">calculate</span> 只做受限算术。正式版用 DuckDB。</div>
+  <div class="sample"><div class="sample-h">输出样例 · DuckDB（只读参数化，llm_plan 请求 C1）</div>
+<pre>[C1] HOTA↑(OC-SORT, dancetrack-test) = 54.6
+source: doc_2b5453384ed60b6e:t3 · p6 · "Table 3. Results on DanceTrack test set."
+cells:  [{"table_id": "doc_2b5453384ed60b6e:t3", "row_label": "OC-SORT",
+          "header": "HOTA↑", "value": "54.6", "value_num": 54.6, "page": 6}]</pre></div>
+  </div>
+
+  <h3>2.5 核验</h3>
+  <div class="panel"><table class="matrix">
+    <thead><tr><th>工具</th><th>来源</th>
+      <th class="c">引文命中</th><th class="c">页码/坐标</th><th class="c">语义支持</th><th class="c">数值复算</th><th class="c">标签回查</th>
+      <th>使用场景</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">lexical 逐字/数字</td><td><span class="tag ours">选用</span></td>
+        <td class="c yes">✓</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td>第一层：逐字/数字，默认必跑（本次 8/8 supported）</td></tr>
+      <tr><td class="mono">rapidfuzz + PyMuPDF search_for</td><td><span class="tag cand">候选</span></td>
+        <td class="c yes">✓</td><td class="c yes">✓</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td>候选：逐字引用定位（需回原 PDF 搜坐标）</td></tr>
+      <tr><td class="mono">mDeBERTa-v3-xnli</td><td><span class="tag ours">选用</span></td>
+        <td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c no">—</td><td class="c no">—</td><td>第二层备选：mode=nli 时替代 MiniCheck，只处理 uncertain（本次未触发）</td></tr>
+      <tr><td class="mono">MiniCheck / HHEM-2.1</td><td><span class="tag ours">选用</span></td>
+        <td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c no">—</td><td class="c no">—</td><td>第二层默认：只处理 uncertain；模型未加载时交给 LLM（本次 not_loaded）</td></tr>
+      <tr><td class="mono">cite_verify</td><td><span class="tag smart">SmartDoc</span></td>
+        <td class="c yes">✓</td><td class="c yes">✓</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td>产品内引用核对（无蕴含）</td></tr>
+      <tr><td class="mono">llm.verify（主模型独立复核）</td><td><span class="tag ours">选用</span></td>
+        <td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c no">—</td><td class="c no">—</td><td>第四层：仍 uncertain 时，主模型只看 claim+quote 再判一次（独立调用，不复核自己的答案）；本次 0 条未触发；verdict 目前只记录、未回写证据状态</td></tr>
+      <tr><td class="mono">verification + citation_check</td><td><span class="tag ours">选用</span></td>
+        <td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c yes">✓</td><td>第三层 Decimal 复算 + 第五层 [E#]/[C#] 标签回查（都是代码）</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>核验谁来做：不是让一个模型全包，而是“代码 + 本地小模型 + 主模型补审 + 代码回查”五层。</b>
+    ① <span class="mono">prefilter.py</span> 的 lexical（纯代码，必跑：逐字引文/数字在不在原文/词面重叠）→
+    ② 仍 uncertain 才调 MiniCheck（默认）或 mDeBERTa NLI（<span class="mono">mode=nli</span>，二选一，本地 CPU）→
+    ③ <span class="mono">verification.py</span> 用 Decimal 复算算术（代码，操作数必须出现在原文）→
+    ④ 仍 uncertain 时 <span class="mono">llm.verify</span> 由主模型独立复核（只给 claim+quote，跟作答是两次调用）→
+    ⑤ 作答后 <span class="mono">citation_check</span> 机械回查 <span class="mono">[E#]/[C#]</span> 是否存在、是否真的写进正文。<br>
+    <b>为什么要核验：</b>检索/精读只保证“找到了原文”，不保证“原文支持这句话”；模型可能读错数字、算错差值或编造引用。核验把证据分成 supported / refuted / uncertain：refuted 不进入答案材料，uncertain 显式暴露，数字独立复算，引用标签逐条回查，避免“检索到了就当证据用”。<br>
+    <b>本次实测：</b>8 条全被 lexical 判 supported，MiniCheck/NLI 未加载也未触发，llm.verify 0 条；citation_check 仍发现 E5/E6 声明了但正文没用到。<b>残留：</b><span class="mono">llm.verify</span> 的 verdict 目前只写进输出 <span class="mono">llm_verdicts</span>，没有回写证据状态、也不会改变答案。</div>
+  <div class="sample"><div class="sample-h">输出样例 · prefilter + citation_check（同一题）</div>
+<pre>prefilter: {"total": 8, "supported": 8, "refuted": 0, "uncertain": 0,
+            "sent_to_llm": 0, "lexical": 8, "llm_review_reduction": 1.0}
+
+citation_check: {"ok": true, "calculations_in_text": ["C1"],
+                 "declared_but_not_in_text": ["E5", "E6"],
+                 "unknown_evidence": [], "unknown_calculations": []}</pre></div>
+  <div class="note"><b>纯代码核验具体怎么算（可复核）：</b><br>
+    ① <b>lexical</b>：claim 去空白、转小写后若是 quote 的子串 → 直接 supported；claim 里的数字在 quote 中找不到（相对容差 <span class="mono">1e-4</span>）→ refuted（含 sum/difference/total 的派生句除外）；其余按词面覆盖率分流——≥0.8、0.34–0.8、≤0.34 都只给 uncertain 交给模型，因为高重叠也可能是反义词/否定，不能自动判支持。<br>
+    ② <b>verification.py</b>：claim 含 difference/sum/total/ratio/product/average（或中文差值/总和/比例/平均）且至少 3 个数才启动；操作数必须出现在原文，枚举两两组合生成差值/和/比值等候选，claim 数字与候选值误差 ≤0.01 或 0.1% → verified，否则 rejected。<br>
+    ③ <b>citation_check</b>：扫描正文所有 <span class="mono">[E#]/[C#]</span>，与声明的 citations/calculations_used 求差集；不存在的标签记 unknown_*，声明了但正文没写记 declared_but_not_in_text；<span class="mono">ok</span> 只看有没有 unknown 且正文非空，最后一项目前不降级。<br>
+    <b>注意：</b>当前 reader 的 claim 就是原文句子，所以 lexical 的逐字检查大多按构造通过；它真正拦的是数字不符、派生句和未来 LLM 改写的 claim。</div>
+  </div>
+
+  <h3>2.6 记忆、输出与接入</h3>
+  <div class="panel"><table class="matrix">
+    <thead><tr><th>工具</th><th>来源</th>
+      <th class="c">会话状态</th><th class="c">长期记忆</th><th class="c">图谱</th><th class="c">报告落盘</th><th class="c">工具协议</th>
+      <th>使用场景</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">LangGraph checkpointer / Store</td><td><span class="tag cand">候选</span></td>
+        <td class="c yes">✓</td><td class="c yes">✓</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td>跨轮状态、检索记忆</td></tr>
+      <tr><td class="mono">Mem0</td><td><span class="tag cand">候选</span></td>
+        <td class="c no">—</td><td class="c yes">✓</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td>跨会话偏好/事实</td></tr>
+      <tr><td class="mono">kg_new / kg_add / kg_query / kg_export</td><td><span class="tag smart">SmartDoc</span></td>
+        <td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c no">—</td><td class="c no">—</td><td>结构化解析、图谱展示</td></tr>
+      <tr><td class="mono">report_save</td><td><span class="tag smart">SmartDoc</span></td>
+        <td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td class="c no">—</td><td>带 [doc_id p.N] 的 Markdown 落盘</td></tr>
+      <tr><td class="mono">session + compaction + trace</td><td><span class="tag ours">选用</span></td>
+        <td class="c yes">✓</td><td class="c no">—</td><td>会话 JSON + 压缩 + 逐步 trace（实际使用）</td></tr>
+      <tr><td class="mono">MCP (dsh-mcp-client) + vLLM/Ollama</td><td><span class="tag ours">选用</span></td>
+        <td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td><td class="c yes">✓</td><td>MCP stdio 接入 DSH + vLLM 推理（实际使用）</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>2.6 正式版实际使用两条：</b><span class="mono">session + compaction + trace</span>（会话落盘、上下文压缩、逐步回放）和 <span class="mono">MCP + vLLM</span>（工具接入与模型推理）。LangGraph/Mem0/kg/report_save 未用：harness 已管会话，当前没有跨会话长期记忆、图谱和独立报告落盘，会话 JSON 就是交付物；compaction 本次 <span class="mono">not_triggered</span>（36→36 tokens）。</div>
+  <div class="sample"><div class="sample-h">输出样例 · session + trace（同一题，16 步）</div>
+<pre>{"session_id": "s_20261203-143752_4c4c5d", "status": "succeeded",
+ "answer_source": "llm", "steps": 16,
+ "coverage": {"ok": true, "policy": "candidates", "read_share": 0.5003, "saved": 0.4997}}
+
+{"node": "llm_answer", "status": "ok", "ms": 730.8,
+ "tool": "main model answers from evidence + calculations"}</pre></div>
+  </div>
+</section>
+
+<!-- ============================ 3 ============================ -->
+<section id="flow">
+  <h2>3. 结合版：一份文档的完整流程</h2>
+  <p class="lead">DSH web 上传 → <span class="mono">mcp__combine__*</span> → combine_agent 内部流水线。每个阶段都产出可回查的结构，而不是一段黑盒文本。</p>
+
+  <div class="flow">
+    <div class="row"><div class="ph">0 接收</div><div><div class="nm">入库与会话</div><div class="chips"><span class="chip">combine_ingest</span><span class="chip">attachment_ids</span></div></div>
+      <div class="tl">附件 sha256 → 会话目录；原始文件落盘</div><div class="out">session_id、doc_id、文件清单</div></div>
+    <div class="row"><div class="ph">1 解析</div><div><div class="nm">PaperWeave 0.4.3 + MinerU 3.4.5</div><div class="chips"><span class="chip">PaperWeave 0.4.3</span><span class="chip">MinerU 3.4.5</span></div></div>
+      <div class="tl">PaperWeave 调 MinerU：页/坐标/表格/公式/原生图资产齐全，含章节、跨页表、表注图注</div><div class="out">document.json / blocks.jsonl / sections.jsonl / 原生资产</div></div>
+    <div class="row"><div class="ph">2 归一</div><div><div class="nm">章节树与块模型</div><div class="chips"><span class="chip">PaperWeave sections</span><span class="chip">corpus.py</span><span class="chip">tables.py</span></div></div>
+      <div class="tl">PaperWeave 章节/表注图注/跨页表 + heading_level 栈、page_index（0 基）、单元格</div><div class="out">Document / Section / Block / Table</div></div>
+    <div class="row"><div class="ph">3 索引</div><div><div class="nm">可检索索引</div><div class="chips"><span class="chip">SQLite FTS5</span><span class="chip">BM25</span><span class="chip">bge-m3*</span></div></div>
+      <div class="tl">术语表/改写；dense 可选；RRF(k=60) 融合</div><div class="out">块级索引、候选章节</div></div>
+    <div class="row"><div class="ph">4 规划</div><div><div class="nm">阅读范围与分片</div><div class="chips"><span class="chip">llm_route</span><span class="chip">sharding + assert_coverage</span></div></div>
+      <div class="tl">主模型只看目录，逐篇决定 full / candidates；分片必须无空洞/重叠</div><div class="out">每篇 scope、shard 列表、预算</div></div>
+    <div class="row"><div class="ph">5 召回</div><div><div class="nm">定位候选</div><div class="chips"><span class="chip">navigation.hybrid</span></div></div>
+      <div class="tl">FTS5/BM25 + 术语改写 +（可选）dense；章节聚合</div><div class="out">候选章节、命中词、名次</div></div>
+    <div class="row"><div class="ph">6 精读</div><div><div class="nm">证据与计算</div><div class="chips"><span class="chip">reader</span><span class="chip">llm_plan</span><span class="chip">DuckDB</span></div></div>
+      <div class="tl">claim=原句；主模型决定 table_lookup / difference；只读参数化 SQL</div><div class="out">证据包 [E#]、计算 [C#]、页码</div></div>
+    <div class="row"><div class="ph">7 核验</div><div><div class="nm">支持度与引用</div><div class="chips"><span class="chip">prefilter</span><span class="chip">MiniCheck</span><span class="chip">mDeBERTa</span><span class="chip">verification</span><span class="chip">llm.verify</span><span class="chip">citation_check</span></div></div>
+      <div class="tl">代码逐字/数字 → 小模型支持度 → Decimal 复算 → 主模型补审残余 uncertain → 标签机械回查</div><div class="out">supported/refuted/uncertain、引用是否真实存在</div></div>
+    <div class="row"><div class="ph">8 输出</div><div><div class="nm">主模型作答与落盘</div><div class="chips"><span class="chip">llm_answer</span><span class="chip">compaction</span><span class="chip">trace</span></div></div>
+      <div class="tl">只依据 EVIDENCE + CALCULATIONS 作答；失败才退回抽取式并标 partial</div><div class="out">答案、覆盖、逐步 trace、会话 JSON</div></div>
+  </div>
+  <div class="note">
+    <b>解析版本：</b>正式链只选用 <b>PaperWeave 0.4.3 + MinerU 3.4.5</b> 这一版本（<span class="mono">paperweave-trial</span> 的 734 blocks = MinerU 解析 + PaperWeave 文本回填）。MinerU 4.x 是候选升级；PyMuPDF 只是 8902 Demo 的快速上传解析，不算正式解析版本。
+  </div>
+  <p class="small">* dense 默认关闭，按需要开启。运行时：DSH web → MCP stdio → 35B-A3B@8001（32768）或 27B@8000（262144）。</p>
+</section>
+
+<!-- ============================ 4 ============================ -->
+<section id="demo">
+  <h2>4. Demo：全链路上传即问，逐步看输出</h2>
+  <p class="lead">上传 → 解析 → 索引 → 规划 → 召回 → 精读 → 计算 → 核验 → 作答，整条链路都跑；每一步的 input/output 都来自真实流水线。</p>
+  <div class="note"><b>解析口径：</b>本 Demo 的上传解析走 <b>PyMuPDF 快速通道</b>（约 8 s/篇），不是正式链的 <b>PaperWeave 0.4.3 + MinerU 3.4.5</b>；从索引起，规划/召回/精读/DuckDB/核验/作答与正式链是同一套代码。每一步的“工具”字段会写出实际解析器，不冒充 MinerU。</div>
+
+  <div class="demo">
+    <div class="box">
+      <div class="drop" id="drop">
+        <input id="files" type="file" multiple accept=".pdf,.docx,.txt,.md">
+        <div><b>点击选择</b> 或拖入文件</div>
+        <div class="small">PDF / DOCX / TXT / MD，最多 12 个，单个 ≤ 80 MB</div>
+      </div>
+      <ul class="files" id="fileList"></ul>
+      <div class="actions">
+        <button id="uploadBtn" disabled>上传并解析</button>
+        <button class="ghost" id="resetBtn">重置</button>
+      </div>
+      <div class="status" id="upStatus"></div>
+
+      <div class="field" id="docBox" hidden>
+        <label>文档（勾选参与本次提问，默认全部）</label>
+        <div id="docList" class="small"></div>
+      </div>
+
+      <div class="field" id="qBox" hidden>
+        <label>问题</label>
+        <textarea id="question" placeholder="例：分别说明下这两个论文讲了什么"></textarea>
+        <div class="actions">
+          <button id="askBtn">提问</button>
+          <span class="status" id="askStatus"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div id="empty" class="small">上传文档后，这里会显示答案与每一步的输入/输出。</div>
+      <div id="result" hidden>
+        <div class="meta" id="meta"></div>
+        <div class="answer" id="answer"></div>
+        <div class="ev" id="evidence"></div>
+        <div class="steps" id="steps"></div>
+      </div>
+      <div class="status err" id="err"></div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (n, d=1) => (n==null || Number.isNaN(Number(n))) ? "—" : Number(n).toFixed(d);
+const state = { sid:null, docs:[], files:[] };
+
+const drop = $("#drop"), fileInput = $("#files"), fileList = $("#fileList");
+drop.addEventListener("click", () => fileInput.click());
+drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("on"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("on"));
+drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("on"); addFiles([...e.dataTransfer.files]); });
+fileInput.addEventListener("change", e => addFiles([...e.target.files]));
+
+function addFiles(fs){
+  for (const f of fs){
+    if (state.files.some(x => x.name===f.name && x.size===f.size)) continue;
+    state.files.push(f);
+  }
+  renderFiles();
+}
+function renderFiles(){
+  fileList.innerHTML = state.files.map((f,i)=>
+    `<li><span>${esc(f.name)}</span><span class="small">${fmt(f.size/1048576,1)} MB
+     <button class="ghost" data-i="${i}" style="padding:2px 6px;margin-left:6px">移除</button></span></li>`
+  ).join("");
+  fileList.querySelectorAll("button").forEach(b => b.onclick = () => {
+    state.files.splice(Number(b.dataset.i),1); renderFiles();
+  });
+  $("#uploadBtn").disabled = state.files.length === 0 || !!state.sid;
+}
+
+$("#resetBtn").onclick = () => {
+  if (state.sid) fetch(`/api/sessions/${state.sid}`, {method:"DELETE"}).catch(()=>{});
+  state.sid=null; state.docs=[]; state.files=[];
+  fileInput.value=""; renderFiles();
+  $("#docBox").hidden = $("#qBox").hidden = true;
+  $("#result").hidden = true; $("#empty").hidden = false;
+  $("#answer").textContent=""; $("#steps").innerHTML=""; $("#evidence").innerHTML=""; $("#meta").innerHTML="";
+  $("#upStatus").textContent=""; $("#askStatus").textContent=""; $("#err").textContent="";
+};
+
+$("#uploadBtn").onclick = async () => {
+  if (!state.files.length) return;
+  const fd = new FormData();
+  state.files.forEach(f => fd.append("files", f, f.name));
+  $("#uploadBtn").disabled = true;
+  $("#upStatus").textContent = "解析中…（大文件可能需要十几秒）";
+  $("#err").textContent = "";
+  try{
+    const r = await fetch("/api/sessions", {method:"POST", body:fd});
+    const j = await r.json();
+    if (!r.ok || !j.ok) throw new Error(j.error || j.detail || "上传失败");
+    state.sid = j.session.session_id;
+    state.docs = (j.session.docs || []).filter(d => d.ok);
+    const failed = (j.session.docs || []).filter(d => !d.ok);
+    $("#upStatus").textContent = `已建立会话 ${state.sid} · ${state.docs.length} 篇可用`;
+    if (failed.length) $("#err").textContent = "解析失败：" + failed.map(d=>`${d.filename}（${d.error||"未知"}）`).join("；");
+    $("#docList").innerHTML = state.docs.map(d =>
+      `<label style="display:block;margin:3px 0"><input type="checkbox" class="docck"
+        value="${esc(d.doc_id)}" checked> ${esc(d.title || d.filename)}
+        <span class="small">${esc(d.doc_id)} · ${d.blocks} 块 · ${d.tables} 表</span></label>`
+    ).join("");
+    $("#docBox").hidden = false; $("#qBox").hidden = false;
+    $("#uploadBtn").disabled = true;
+  }catch(e){
+    $("#upStatus").textContent = "";
+    $("#err").textContent = e.message;
+    $("#uploadBtn").disabled = false;
+  }
+};
+
+$("#askBtn").onclick = async () => {
+  const q = $("#question").value.trim();
+  if (!q || !state.sid) return;
+  const doc_ids = [...document.querySelectorAll(".docck:checked")].map(x=>x.value);
+  $("#askBtn").disabled = true;
+  $("#askStatus").textContent = "运行中…";
+  $("#err").textContent = "";
+  try{
+    const r = await fetch(`/api/sessions/${state.sid}/ask`, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({question:q, doc_ids})
+    });
+    const j = await r.json();
+    if (!r.ok || !j.ok) throw new Error(j.error || j.detail || "提问失败");
+    renderResult(j);
+    $("#askStatus").textContent = `${fmt((j.elapsed_ms||0)/1000,1)} s`;
+  }catch(e){
+    $("#askStatus").textContent = "";
+    $("#err").textContent = e.message;
+  }finally{
+    $("#askBtn").disabled = false;
+  }
+};
+
+function renderResult(j){
+  $("#empty").hidden = true; $("#result").hidden = false;
+  $("#meta").innerHTML = [
+    `<span class="tag ours">${esc(j.status)}</span>`,
+    `<span class="tag">${esc(j.answer_source || "—")}</span>`,
+    `<span class="tag">${fmt((j.elapsed_ms||0)/1000,1)} s</span>`,
+    j.coverage ? `<span class="tag">coverage ${j.coverage.ok ? "ok" : "缺"}</span>` : "",
+    j.coverage ? `<span class="tag">读取 ${fmt((j.coverage.read_share||0)*100,0)}%</span>` : "",
+    j.multi_doc ? `<span class="tag">多文档</span>` : ""
+  ].join("");
+  $("#answer").textContent = j.answer || "（无答案）";
+
+  const ev = j.evidence || [];
+  $("#evidence").innerHTML = ev.length ? ev.map(e =>
+    `<div class="card"><b>${esc(e.tag)}</b> · ${esc(e.doc_id || "")} p${esc(e.page ?? "—")}
+      <div class="small">${esc((e.quote || e.text || "").slice(0,160))}</div></div>`
+  ).join("") : "";
+
+  const steps = j.steps || [];
+  $("#steps").innerHTML = steps.map(s => {
+    const input = s.input && Object.keys(s.input).length ? JSON.stringify(s.input,null,2) : "";
+    const output = s.output && Object.keys(s.output).length ? JSON.stringify(s.output,null,2) : "";
+    const prompt = s.prompt ? `<div class="small" style="margin-top:8px">prompt</div><pre>${esc(s.prompt)}</pre>` : "";
+    const raw = s.raw ? `<div class="small" style="margin-top:8px">raw</div><pre>${esc(typeof s.raw==="string"?s.raw:JSON.stringify(s.raw,null,2))}</pre>` : "";
+    return `<details class="step" ${s.i<=2?"open":""}>
+      <summary><span class="idx">${s.i}</span><span class="node">${esc(s.node)}</span>
+        <span class="tag">${esc(s.status || "")}</span><span class="ms">${fmt(s.ms,0)} ms</span></summary>
+      <div class="body">
+        <div class="grid2">
+          <div><div class="small">input</div><pre>${esc(input || "—")}</pre></div>
+          <div><div class="small">output</div><pre>${esc(output || "—")}</pre></div>
+        </div>
+        ${prompt}${raw}
+      </div>
+    </details>`;
+  }).join("") || `<div class="small">没有 trace 步骤</div>`;
+}
+</script>
+</body>
+</html>

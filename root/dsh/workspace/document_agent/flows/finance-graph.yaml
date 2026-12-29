@@ -1,0 +1,10 @@
+flow_id: finance-graph
+domain: finance
+function: graph
+description: 财报知识图谱：科目-期间-数值三元事实、公司/实体关系与表注链接。
+nodes:
+  - {id: graph, op: graph.build, config: {llm_sections: 6, profile: small}}
+options:
+  llm_sections: 6
+  profile: small
+metrics: [node_total, edge_total, entities, relations, rejected]

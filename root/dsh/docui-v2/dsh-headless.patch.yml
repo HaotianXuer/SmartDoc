@@ -1,0 +1,18 @@
+# headless profile 的本地补丁层：在基础 bundle 之后追加一层。
+# 新条目用 insert: 追加（patch 层不能按 id 直接新增）。
+# docui 工具以 MCP（stdio）方式接入；工具名 mcp__docui__<tool>。
+- insert:
+    - id: mcp-docui
+      name: "@deepseek-ai/dsh-mcp-client"
+      config:
+        serverName: docui
+        transport: stdio
+        command: /root/dsh/venv/bin/python
+        args: ["/root/dsh/docui-v2/docui_mcp.py"]
+        cwd: /root/dsh/workspace
+        env:
+          DOCUI_RUN_ROOT: /root/dsh/docui-runs
+          DOCUI_CORPUS: /root/dsh/combine-corpus
+          PYTHONUNBUFFERED: "1"
+        toolCallTimeoutMs: 180000
+        failOnStartupError: true

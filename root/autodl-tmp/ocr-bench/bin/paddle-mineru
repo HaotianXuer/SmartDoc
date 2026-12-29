@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# MinerU 3.x-compatible entrypoint for PaperWeave: PaddleOCR-VL 1.8 + vLLM.
+# PaperWeave calls: mineru -p INPUT -o OUTPUT -b pipeline -m auto
+# Override the card with PADDLE_MINERU_CUDA_VISIBLE_DEVICES (default 1: GPU0 runs Qwen).
+# Override the interpreter with PADDLE_MINERU_PYTHON if the venv lives elsewhere.
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export CUDA_VISIBLE_DEVICES="${PADDLE_MINERU_CUDA_VISIBLE_DEVICES:-1}"
+PYTHON="${PADDLE_MINERU_PYTHON:-/home/sxz/agent/venvs/paddleocr-vl/bin/python}"
+exec "$PYTHON" "$here/../paddle_mineru.py" "$@"

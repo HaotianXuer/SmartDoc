@@ -1,0 +1,42 @@
+[storage]
+data_dir = "../document-agent-data"
+max_upload_bytes = 268435456
+
+[model]
+endpoint = "${DOCUMENT_MODEL_ENDPOINT}"
+model_id = "${DOCUMENT_MODEL_ID}"
+tokenizer_path = "${DOCUMENT_TOKENIZER_PATH}"
+api_key_env = "DOCUMENT_MODEL_API_KEY"
+# Confirm model_context from the actual model configuration. The serving limit
+# is fetched independently from /v1/models.
+model_context = 262144
+target_context = 262144
+framework_context = 262144
+effective_context = 8192
+output_tokens = 2048
+safety_tokens = 128
+template_kwargs = { enable_thinking = false }
+vision = false
+stream = true
+model_revision = ""
+cache_evidence = false
+
+[scheduler]
+max_concurrent_workers = 3
+# Inflight budget for 3 concurrent requests at effective_context 8192.
+max_inflight_tokens = 24576
+max_retries = 2
+max_repair_rounds = 2
+max_repair_jobs = 24
+max_task_requests = 4096
+request_timeout = 180
+
+[parser]
+paperweave = "${DOCUMENT_PAPERWEAVE}"
+mineru = "${DOCUMENT_MINERU}"
+parser_device = "cpu"
+parser_timeout = 1800
+# PaperWeave under the development Conda environment needs its C++ runtime.
+# parser_library_path = "/home/sxz/miniconda3/envs/sxz_C/lib"
+# Set when running MinerU on a GPU other than the active inference GPU.
+# parser_visible_devices = "1"

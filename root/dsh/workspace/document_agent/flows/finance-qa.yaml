@@ -1,0 +1,9 @@
+flow_id: finance-qa
+domain: finance
+function: qa
+description: 财报问答：表格数值以原文表为准，回答做数值复算与覆盖校验。
+nodes:
+  - {id: qa, op: qa.task}
+options:
+  review_all: false
+metrics: [text_coverage, statements, verification_rejections, issues]

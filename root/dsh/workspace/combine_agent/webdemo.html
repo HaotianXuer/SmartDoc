@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>combine_agent · 上传即问</title>
+<style>
+:root{
+  --bg:#0b1014; --bg2:#111820; --panel:#151d26; --panel2:#1b2530;
+  --line:#27313d; --line2:#334150; --text:#e8eef4; --muted:#92a0ae;
+  --dim:#6b7886; --accent:#5ee0c0; --accent2:#8fb8ff; --warn:#f4b860;
+  --bad:#ff7b7b; --good:#62d39a; --code:#0c1218; --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC",
+  "Microsoft YaHei",sans-serif}
+body{min-height:100vh}
+a{color:var(--accent2)}
+button{font:inherit}
+pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,
+  "Liberation Mono",monospace}
+header{border-bottom:1px solid var(--line);background:
+  linear-gradient(180deg,#101820 0%,#0b1014 100%);position:sticky;top:0;z-index:8}
+.head{max-width:1440px;margin:0 auto;padding:18px 24px 14px}
+.brandrow{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:700;letter-spacing:.2px}
+.brand em{font-style:normal;color:var(--accent)}
+.sub{color:var(--muted);font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);
+  background:#0f171e;color:var(--muted);padding:3px 10px;border-radius:999px;
+  font-size:12px;white-space:nowrap}
+.pill.deep{border-color:#2d4d48;color:var(--accent);background:#0c1917}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.flow span{font-size:11px;color:var(--dim);border:1px solid var(--line);
+  padding:2px 8px;border-radius:6px;background:#0d141a}
+.flow span:hover{color:var(--accent);border-color:#2d4d48}
+.wrap{max-width:1440px;margin:0 auto;padding:20px 24px 60px;
+  display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;margin-bottom:16px}
+.panel h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 12px;font-weight:600}
+.drop{border:1.5px dashed var(--line2);border-radius:12px;padding:22px 14px;
+  text-align:center;cursor:pointer;transition:.15s;background:#111923}
+.drop:hover,.drop.over{border-color:var(--accent);background:#0f1d1d}
+.drop b{display:block;font-size:14px;margin-bottom:4px}
+.drop small{color:var(--dim)}
+.files{margin:10px 0 0;padding:0;list-style:none}
+.files li{display:flex;justify-content:space-between;gap:8px;font-size:12px;
+  color:var(--muted);padding:5px 0;border-bottom:1px dashed var(--line)}
+.files li span:last-child{color:var(--dim);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:10px;border:1px solid #2a554d;background:linear-gradient(180deg,
+  #1d3b36,#142a26);color:var(--accent);padding:9px 14px;cursor:pointer;
+  font-weight:600;transition:.15s}
+.btn:hover{filter:brightness(1.12)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.full{width:100%;margin-top:12px}
+.btn.ghost{border-color:var(--line2);background:#141c24;color:var(--muted)}
+.btn.small{padding:4px 9px;font-size:12px;border-radius:8px}
+.msg{margin-top:9px;font-size:12px;color:var(--muted);min-height:18px;
+  overflow-wrap:anywhere}
+.msg.err{color:var(--bad)}
+.msg.ok{color:var(--good)}
+.doc{display:flex;gap:10px;padding:10px;border:1px solid var(--line);
+  border-radius:10px;margin-bottom:8px;background:#121a22;align-items:flex-start}
+.doc input{margin-top:3px;accent-color:var(--accent)}
+.doc .t{font-weight:600;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.doc .m{font-size:11px;color:var(--dim);margin-top:3px;overflow-wrap:anywhere}
+.doc .rn{color:var(--accent2);font-size:11px}
+.doc .warn{color:var(--warn);font-size:11px;margin-top:4px}
+.selbar{display:flex;justify-content:space-between;align-items:center;
+  gap:8px;margin-bottom:8px}
+.tiny{font-size:11px;color:var(--dim)}
+.askbox{background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px;margin-bottom:18px}
+textarea{width:100%;min-height:88px;resize:vertical;background:var(--code);
+  color:var(--text);border:1px solid var(--line2);border-radius:10px;
+  padding:12px;font:inherit;outline:none}
+textarea:focus{border-color:#3b7468;box-shadow:0 0 0 3px #1a3b3422}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+label.sel{display:inline-flex;gap:6px;align-items:center;color:var(--muted);
+  font-size:12px}
+select{background:#0f171e;color:var(--text);border:1px solid var(--line2);
+  border-radius:8px;padding:6px 8px;font:inherit;font-size:12px}
+.spacer{flex:1}
+.reshead{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.st{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid;
+  white-space:nowrap}
+.st.ok{color:var(--good);border-color:#235842;background:#10241c}
+.st.partial{color:var(--warn);border-color:#5c4724;background:#231d10}
+.st.failed{color:var(--bad);border-color:#5c2929;background:#241111}
+.st.neutral{color:var(--muted);border-color:var(--line2);background:#121a22}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:8px;margin-bottom:16px}
+.metric{background:#111923;border:1px solid var(--line);border-radius:10px;
+  padding:10px 12px}
+.metric .k{font-size:10px;color:var(--dim);text-transform:uppercase;
+  letter-spacing:.08em}
+.metric .v{font-size:16px;font-weight:650;margin-top:2px;overflow-wrap:anywhere}
+.answer{background:linear-gradient(180deg,#13211f,#111a20);
+  border:1px solid #245047;border-radius:var(--radius);padding:18px 20px;
+  margin-bottom:16px}
+.answer h3{margin:0 0 10px;font-size:12px;color:var(--accent);
+  letter-spacing:.08em;text-transform:uppercase}
+.answer .body{font-size:16px;line-height:1.75;white-space:pre-wrap;
+  overflow-wrap:anywhere}
+.cite{display:inline-block;font-size:11px;font-weight:700;color:#08201a;
+  background:var(--accent);border-radius:5px;padding:0 5px;margin:0 1px;
+  vertical-align:1px;cursor:pointer}
+.cite.c{background:var(--accent2);color:#0c1a2c}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px;
+  overflow-x:auto}
+.tab{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);
+  padding:9px 13px;cursor:pointer;font-size:13px;white-space:nowrap}
+.tab.on{color:var(--accent);border-bottom-color:var(--accent)}
+.tab .n{font-size:10px;color:var(--dim);margin-left:4px}
+.steps{position:relative}
+.step{border:1px solid var(--line);border-radius:11px;background:#121a22;
+  margin-bottom:9px;overflow:hidden}
+.step[open]{border-color:var(--line2);background:#141e27}
+.step summary{display:flex;gap:10px;align-items:center;padding:10px 12px;
+  cursor:pointer;list-style:none}
+.step summary::-webkit-details-marker{display:none}
+.step .idx{font:600 11px ui-monospace,monospace;color:var(--dim);width:24px}
+.step .node{font-weight:700;font-size:13px;min-width:86px;color:var(--text)}
+.step .tool{color:var(--muted);font-size:12px;flex:1;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.step .ms{font:11px ui-monospace,monospace;color:var(--dim);white-space:nowrap}
+.step .compet{font-size:10px;color:var(--dim);margin-left:auto;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38%}
+.stepbody{padding:0 12px 14px;border-top:1px solid var(--line)}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.io h4{margin:0 0 5px;font-size:10px;color:var(--dim);letter-spacing:.1em;
+  text-transform:uppercase}
+.io pre{margin:0;background:var(--code);border:1px solid var(--line);
+  border-radius:8px;padding:10px;max-height:330px;overflow:auto;
+  font-size:11.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;
+  color:#c5d4e2}
+.io pre.prompt{max-height:420px}
+details.extra{margin-top:10px}
+details.extra summary{font-size:11px;color:var(--accent2);cursor:pointer}
+details.extra pre{margin-top:6px}
+.ev,.calc{border:1px solid var(--line);border-radius:11px;background:#121a22;
+  padding:12px;margin-bottom:10px}
+.ev.used{border-color:#28564a;background:#121f1c}
+.ev .top,.calc .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  margin-bottom:7px}
+.tag{font:700 11px ui-monospace,monospace;color:#08201a;background:var(--accent);
+  padding:1px 6px;border-radius:5px}
+.tag.c{background:var(--accent2);color:#0c1a2c}
+.ev .meta,.calc .meta{font-size:11px;color:var(--dim)}
+.claim{font-size:13.5px;margin:4px 0}
+.quote{font-size:12px;color:var(--muted);border-left:2px solid var(--line2);
+  padding-left:9px;margin-top:7px;overflow-wrap:anywhere}
+.calc .expr{font:12px ui-monospace,monospace;color:var(--text);
+  overflow-wrap:anywhere;margin-top:4px}
+.calc .err{color:var(--bad);font-size:12px}
+.rawpre{background:var(--code);border:1px solid var(--line);border-radius:10px;
+  padding:12px;max-height:70vh;overflow:auto;font-size:11.5px;
+  white-space:pre-wrap;overflow-wrap:anywhere;color:#c5d4e2}
+.empty{border:1px dashed var(--line2);border-radius:var(--radius);padding:48px 22px;
+  text-align:center;color:var(--dim);background:#0e151b}
+.empty b{display:block;color:var(--muted);font-size:16px;margin-bottom:8px}
+.empty .flow2{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;
+  margin-top:16px}
+.empty .flow2 span{font-size:11px;border:1px solid var(--line);
+  padding:3px 8px;border-radius:6px}
+.hint{font-size:11.5px;color:var(--dim);margin-top:9px;line-height:1.5}
+.sess{display:flex;justify-content:space-between;gap:8px;align-items:center;
+  border-bottom:1px dashed var(--line);padding:7px 0;font-size:12px}
+.sess button{background:none;border:0;color:var(--dim);cursor:pointer;
+  padding:2px}
+.sess button:hover{color:var(--bad)}
+.sess .nm{color:var(--muted);cursor:pointer;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.sess .nm:hover{color:var(--accent)}
+.busy{position:fixed;inset:0;background:#050a0ecc;backdrop-filter:blur(3px);
+  z-index:50;display:none;align-items:center;justify-content:center}
+.busy.on{display:flex}
+.busy .box{background:var(--panel);border:1px solid var(--line2);
+  border-radius:14px;padding:22px 28px;min-width:260px;text-align:center}
+.spin{width:28px;height:28px;border-radius:50%;border:3px solid #2a3a48;
+  border-top-color:var(--accent);animation:spin .8s linear infinite;margin:0 auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.copy{float:right;font-size:10px;color:var(--dim);background:#0f171e;
+  border:1px solid var(--line);border-radius:6px;padding:1px 6px;cursor:pointer}
+.copy:hover{color:var(--accent)}
+@media(max-width:960px){
+  .wrap{grid-template-columns:1fr;padding:14px}
+  .io{grid-template-columns:1fr}
+  .step .compet{display:none}
+  .head{padding:14px 16px 12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="head">
+    <div class="brandrow">
+      <div class="brand">combine_agent <em>上传即问</em></div>
+      <span class="pill deep">在 DeepSeek harness 基础上改进</span>
+      <span class="pill">LLM 主答 · 规则喂材料</span>
+      <span class="sub" id="sessLabel">尚未选择会话</span>
+    </div>
+    <div class="flow" id="flow"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <aside>
+    <section class="panel">
+      <h2>1 · 上传文档</h2>
+      <div class="drop" id="drop">
+        <b>点击或拖入文件</b>
+        <small>PDF / DOCX / TXT / MD，可多选，最多 12 个</small>
+      </div>
+      <input id="fileInput" type="file" multiple accept=".pdf,.docx,.txt,.md,.markdown"
+             style="display:none">
+      <ul class="files" id="fileList"></ul>
+      <button class="btn full" id="uploadBtn" disabled>解析并建立会话</button>
+      <div class="msg" id="uploadMsg"></div>
+      <div class="hint">上传后会在独立会话目录生成 PaperWeave 兼容的
+        blocks.jsonl；解析器为 PyMuPDF / python-docx，表格按单元格坐标重建。</div>
+    </section>
+
+    <section class="panel">
+      <h2>2 · 本次文档</h2>
+      <div class="selbar">
+        <span class="tiny" id="selHint">不勾选 = 自动路由</span>
+        <span>
+          <button class="btn ghost small" id="allBtn">全选</button>
+          <button class="btn ghost small" id="noneBtn">清空</button>
+        </span>
+      </div>
+      <div id="docList"><div class="tiny">上传后在这里选择；也可不选，由
+        scope 节点按标题/方法自动路由。</div></div>
+    </section>
+
+    <section class="panel">
+      <h2>历史会话</h2>
+      <div id="sessionList"><div class="tiny">暂无</div></div>
+    </section>
+  </aside>
+
+  <section>
+    <div class="askbox">
+      <textarea id="question" placeholder="例如：What is the HOTA of OC-SORT on DanceTrack?&#10;例如：对比两篇论文的评估数据集与方法贡献。"></textarea>
+      <div class="controls">
+        <span class="pill">agent 自动决定：阅读范围 · 是否计算 · 作答方式</span>
+        <span class="spacer"></span>
+        <button class="btn" id="askBtn" disabled>提问</button>
+      </div>
+      <div class="hint" id="askHint">需要先上传/打开一个会话。</div>
+    </div>
+    <div id="resultArea">
+      <div class="empty">
+        <b>上传文档 → 勾选或不勾选 → 提问</b>
+        回答会附带每个中间环节的输入、输出、工具、耗时，以及证据和 DuckDB 计算过程。
+        <div class="flow2" id="flow2"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="busy" id="busy"><div class="box"><div class="spin"></div>
+  <div id="busyText">处理中…</div></div></div>
+
+<script>
+const FLOW = ["scope","ingest","toc","llm_route","navigate","shard","table",
+  "read","prefilter","verify","llm_plan","calc","llm_answer","coverage","compact"];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pretty = x => JSON.stringify(x, null, 1);
+const state = {files:[], session:null, result:null, selected:new Set(),
+  tab:"steps", sessions:[]};
+
+function renderFlow(){
+  const html = FLOW.map(n => `<span>${n}</span>`).join("");
+  $("flow").innerHTML = html;
+  const f2 = $("flow2"); if(f2) f2.innerHTML = html;
+}
+function busy(on, text){
+  $("busy").classList.toggle("on", !!on);
+  if(text) $("busyText").textContent = text;
+}
+async function api(path, opts){
+  const r = await fetch(path, opts || {});
+  let j = null;
+  try{ j = await r.json(); }catch(e){}
+  if(!r.ok){
+    const msg = (j && (j.error || j.detail)) || `HTTP ${r.status}`;
+    throw new Error(j && j.hint ? `${msg}（${j.hint}）` : msg);
+  }
+  return j;
+}
+
+/* ---------- sessions ---------- */
+async function loadSessions(){
+  try{
+    const j = await api("/api/sessions");
+    state.sessions = j.sessions || [];
+    renderSessions();
+    if(!state.session && state.sessions.length){
+      const hash = location.hash.match(/s=([^&]+)/);
+      const pick = hash && state.sessions.find(s => s.session_id === hash[1]);
+      if(pick) await openSession(pick.session_id);
+      else await openSession(state.sessions[0].session_id);
+    }
+  }catch(e){ console.warn(e); }
+}
+function renderSessions(){
+  const el = $("sessionList");
+  if(!state.sessions.length){ el.innerHTML = '<div class="tiny">暂无</div>'; return; }
+  el.innerHTML = state.sessions.slice(0,8).map(s => {
+    const ok = (s.docs||[]).filter(d => d.ok).length;
+    const on = state.session && state.session.session_id === s.session_id;
+    return `<div class="sess">
+      <span class="nm" style="${on?'color:var(--accent)':''}"
+            data-open="${esc(s.session_id)}" title="${esc(s.session_id)}">
+        ${esc((s.created_at||"").replace("T"," "))} · ${ok} 篇
+      </span>
+      <button data-del="${esc(s.session_id)}" title="删除会话">✕</button>
+    </div>`;
+  }).join("");
+  el.querySelectorAll("[data-open]").forEach(x =>
+    x.onclick = () => openSession(x.dataset.open));
+  el.querySelectorAll("[data-del]").forEach(x =>
+    x.onclick = async () => {
+      if(!confirm("删除这个会话及其解析结果？")) return;
+      try{
+        await api(`/api/sessions/${x.dataset.del}`, {method:"DELETE"});
+        if(state.session && state.session.session_id === x.dataset.del){
+          state.session = null; state.result = null; renderDocs(); renderResult();
+        }
+        await loadSessions();
+      }catch(e){ alert(e.message); }
+    });
+}
+async function openSession(id){
+  busy(true, "打开会话…");
+  try{
+    const j = await api(`/api/sessions/${id}`);
+    state.session = j.session;
+    state.session.session_id = id;
+    state.result = null;
+    state.selected = new Set();
+    history.replaceState(null, "", `#s=${id}`);
+    renderDocs(); renderResult(); renderSessions();
+    $("askBtn").disabled = !(state.session.docs||[]).some(d => d.ok);
+    $("sessLabel").textContent = `会话 ${id} · ${state.session.docs.length} 篇`;
+    $("askHint").textContent = "可勾选 1 篇（单文档）或多篇（对比）；不勾选则自动路由。";
+    const q = state.session.docs.find(d => d.ok);
+    if(q && !$("question").value) $("question").value =
+      "What is the main contribution of this paper?";
+  }catch(e){ toast("打开会话失败："+e.message, true); }
+  finally{ busy(false); }
+}
+
+/* ---------- upload ---------- */
+const drop = $("drop"), fi = $("fileInput");
+drop.onclick = () => fi.click();
+drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+drop.ondragleave = () => drop.classList.remove("over");
+drop.ondrop = e => {
+  e.preventDefault(); drop.classList.remove("over");
+  addFiles([...e.dataTransfer.files]);
+};
+fi.onchange = () => { addFiles([...fi.files]); fi.value = ""; };
+function addFiles(fs){
+  for(const f of fs){
+    if(state.files.length >= 12) break;
+    if(!/\.(pdf|docx|txt|md|markdown)$/i.test(f.name)) continue;
+    if(state.files.some(x => x.name === f.name && x.size === f.size)) continue;
+    state.files.push(f);
+  }
+  renderFiles();
+}
+function renderFiles(){
+  $("fileList").innerHTML = state.files.map((f,i) =>
+    `<li><span>${esc(f.name)}</span><span>${(f.size/1024/1024).toFixed(2)} MB</span></li>`
+  ).join("");
+  $("uploadBtn").disabled = !state.files.length;
+}
+$("uploadBtn").onclick = async () => {
+  if(!state.files.length) return;
+  const fd = new FormData();
+  state.files.forEach(f => fd.append("files", f, f.name));
+  busy(true, `解析 ${state.files.length} 个文件…（PDF 表格重建可能需要几秒）`);
+  $("uploadMsg").className = "msg"; $("uploadMsg").textContent = "解析中…";
+  try{
+    const j = await api("/api/sessions", {method:"POST", body:fd});
+    state.files = []; renderFiles();
+    state.session = j.session;
+    state.session.session_id = j.session.session_id;
+    state.selected = new Set();
+    state.result = null;
+    history.replaceState(null, "", `#s=${j.session.session_id}`);
+    renderDocs(); renderResult(); renderSessions();
+    $("askBtn").disabled = false;
+    $("sessLabel").textContent = `会话 ${j.session.session_id} · ${j.session.docs.length} 篇`;
+    $("askHint").textContent = "可勾选文档，或不勾选由 scope 自动路由。";
+    const bad = (j.session.docs||[]).filter(d => !d.ok);
+    const good = (j.session.docs||[]).filter(d => d.ok);
+    $("uploadMsg").className = "msg " + (bad.length ? "err" : "ok");
+    $("uploadMsg").textContent = bad.length
+      ? `完成 ${good.length} 篇；失败 ${bad.length} 个：` +
+        bad.map(d => `${d.filename}: ${d.error}`).join("；")
+      : `完成 ${good.length} 篇，已建立会话。`;
+    if(good.length && !$("question").value.trim())
+      $("question").value = "What is the main contribution of this paper?";
+    await loadSessions();
+  }catch(e){
+    $("uploadMsg").className = "msg err";
+    $("uploadMsg").textContent = "失败：" + e.message;
+  }finally{ busy(false); }
+};
+
+/* ---------- docs ---------- */
+function renderDocs(){
+  const list = $("docList");
+  const docs = state.session ? (state.session.docs||[]) : [];
+  if(!docs.length){
+    list.innerHTML = '<div class="tiny">上传后在这里选择；也可不选，由 ' +
+      'scope 节点按标题/方法自动路由。</div>';
+    $("selHint").textContent = "不勾选 = 自动路由";
+    return;
+  }
+  list.innerHTML = docs.map(d => {
+    if(!d.ok){
+      return `<div class="doc"><input type="checkbox" disabled>
+        <div><div class="t">${esc(d.filename)}</div>
+        <div class="warn">解析失败：${esc(d.error)}</div></div></div>`;
+    }
+    const on = state.selected.has(d.doc_id);
+    const meta = [d.format, d.pages ? d.pages+" 页" : null,
+      d.blocks+" blocks", d.sections!=null ? d.sections+" 节" : null,
+      d.tables+" 表", d.tokens!=null ? d.tokens+" tok" : null]
+      .filter(Boolean).join(" · ");
+    const warn = (d.warnings||[]).length
+      ? `<div class="warn">⚠ ${esc(d.warnings.join("；"))}</div>` : "";
+    return `<div class="doc">
+      <input type="checkbox" data-doc="${esc(d.doc_id)}" ${on?"checked":""}>
+      <div><div class="t">${esc(d.title||d.filename)}</div>
+      <div class="m">${esc(d.filename)}</div>
+      <div class="m">${esc(meta)}</div>
+      <div class="rn">${esc(d.doc_id)}</div>${warn}</div>
+    </div>`;
+  }).join("");
+  list.querySelectorAll("[data-doc]").forEach(cb => {
+    cb.onchange = () => {
+      if(cb.checked) state.selected.add(cb.dataset.doc);
+      else state.selected.delete(cb.dataset.doc);
+      $("selHint").textContent = state.selected.size
+        ? `已选 ${state.selected.size} 篇` : "不勾选 = 自动路由";
+    };
+  });
+  $("selHint").textContent = state.selected.size
+    ? `已选 ${state.selected.size} 篇` : "不勾选 = 自动路由";
+}
+$("allBtn").onclick = () => {
+  if(!state.session) return;
+  (state.session.docs||[]).filter(d=>d.ok).forEach(d => state.selected.add(d.doc_id));
+  renderDocs();
+};
+$("noneBtn").onclick = () => { state.selected.clear(); renderDocs(); };
+
+/* ---------- ask ---------- */
+$("askBtn").onclick = ask;
+$("question").addEventListener("keydown", e => {
+  if((e.metaKey||e.ctrlKey) && e.key === "Enter") ask();
+});
+async function ask(){
+  const q = $("question").value.trim();
+  if(!q || !state.session) return;
+  busy(true, "运行完整链路：导航 → 分片 → 阅读 → 校验 → LLM 规划/作答…");
+  try{
+    const j = await api(`/api/sessions/${state.session.session_id}/ask`, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({question:q, doc_ids:[...state.selected]})
+    });
+    state.result = j; state.tab = "steps";
+    renderResult();
+  }catch(e){
+    toast("提问失败：" + e.message, true);
+  }finally{ busy(false); }
+}
+
+/* ---------- result ---------- */
+function renderResult(){
+  const el = $("resultArea");
+  if(!state.result){
+    el.innerHTML = `<div class="empty"><b>上传文档 → 勾选或不勾选 → 提问</b>
+      回答会附带每个中间环节的输入、输出、工具、耗时，以及证据和 DuckDB 计算过程。
+      <div class="flow2">${FLOW.map(n=>`<span>${n}</span>`).join("")}</div></div>`;
+    return;
+  }
+  const r = state.result;
+  const cov = r.coverage || {};
+  const ev = r.evidence || [];
+  const usedEv = ev.filter(e => e.used).length;
+  const calcs = r.calculations || [];
+  const okCalc = calcs.filter(c => c.ok).length;
+  const status = r.status || "partial";
+  const stCls = status === "succeeded" ? "ok" :
+                status === "partial" ? "partial" : "failed";
+  const share = cov.document_tokens
+    ? `${(100*(cov.read_share||0)).toFixed(1)}%` : "—";
+  const saved = cov.document_tokens
+    ? `${(100*(cov.saved||0)).toFixed(1)}%` : "—";
+  const docs = (r.documents||[]).map(d =>
+    `<div style="font-size:12px;color:var(--muted)">${esc(d.title)}
+      <span class="tiny">${esc(d.doc_id)}</span></div>`).join("");
+  const tabs = [["steps","逐步链路",r.steps.length],
+    ["evidence","证据",ev.length],["calc","计算",calcs.length],
+    ["json","完整 JSON",null]];
+  el.innerHTML = `
+    <div class="reshead">
+      <span class="st ${stCls}">${esc(status)}</span>
+      <span class="st neutral">answer_source=${esc(r.answer_source)}</span>
+      <span class="st neutral">${r.multi_doc?"多文档":"单文档"}</span>
+      <span class="st neutral">${(r.elapsed_ms||0).toFixed(0)} ms</span>
+      ${r.degraded_reason?`<span class="st partial">${esc(r.degraded_reason)}</span>`:""}
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="k">文档</div><div class="v">${(r.doc_ids||[]).length}</div>${docs}</div>
+      <div class="metric"><div class="k">读取占比 / 省</div>
+        <div class="v">${share} / ${saved}</div>
+        <div class="tiny">策略 ${esc(cov.policy||"auto")}${cov.policy_reason?` · ${esc(String(cov.policy_reason).split(":")[0])}`:""}${cov.fallback?" · fallback":""} · ${cov.read_tokens||0} / ${cov.document_tokens||0} tokens</div></div>
+      <div class="metric"><div class="k">证据（正文引用）</div>
+        <div class="v">${usedEv} / ${ev.length}</div>
+        <div class="tiny">E 标签机械回查</div></div>
+      <div class="metric"><div class="k">DuckDB 计算</div>
+        <div class="v">${okCalc} / ${calcs.length}</div>
+        <div class="tiny">只读、参数化</div></div>
+      <div class="metric"><div class="k">模型</div>
+        <div class="v" style="font-size:13px">${esc((r.llm&&r.llm.model)||"—")}</div>
+        <div class="tiny">plan + answer</div></div>
+    </div>
+    <div class="answer"><h3>主模型回答</h3>
+      <div class="body">${citeHtml(r.answer||"")}</div></div>
+    <div class="tabs">${tabs.map(([k,l,n]) =>
+      `<button class="tab ${state.tab===k?"on":""}" data-tab="${k}">${l}${
+        n!=null?`<span class="n">${n}</span>`:""}</button>`).join("")}</div>
+    <div id="tabBody">${renderTab()}</div>`;
+  el.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
+    state.tab = b.dataset.tab; renderResult();
+  });
+  el.querySelectorAll("[data-cite]").forEach(x => x.onclick = () => {
+    state.tab = x.dataset.cite.startsWith("C") ? "calc" : "evidence";
+    renderResult();
+    setTimeout(() => {
+      const target = [...document.querySelectorAll(".tag")]
+        .find(t => t.textContent.trim() === x.dataset.cite);
+      if(target) target.scrollIntoView({behavior:"smooth", block:"center"});
+    }, 30);
+  });
+  el.querySelectorAll(".copy").forEach(b => b.onclick = () => {
+    const pre = b.parentElement.querySelector("pre") || b.parentElement;
+    navigator.clipboard?.writeText(pre.textContent);
+    b.textContent = "已复制"; setTimeout(()=>b.textContent="复制", 1200);
+  });
+}
+function citeHtml(text){
+  let html = esc(text);
+  html = html.replace(/\[([^\]]+)\]/g, (m, inner) => {
+    const tags = inner.split(/[,，\s]+/).filter(x => /^[EC]\d+$/.test(x));
+    if(!tags.length) return m;
+    return tags.map(t => `<span class="cite ${t[0]==="C"?"c":""}"
+      data-cite="${t}">${t}</span>`).join(" ");
+  });
+  return html;
+}
+function renderTab(){
+  const r = state.result;
+  if(state.tab === "steps") return renderSteps(r.steps||[]);
+  if(state.tab === "evidence") return renderEvidence(r.evidence||[]);
+  if(state.tab === "calc") return renderCalc(r.calculations||[]);
+  const slim = {...r}; delete slim.steps;
+  return `<pre class="rawpre">${esc(pretty(slim))}</pre>`;
+}
+function renderSteps(steps){
+  if(!steps.length) return '<div class="tiny">无 trace</div>';
+  return steps.map(s => {
+    const st = s.status==="ok"?"ok":(s.status==="fallback"||s.status==="partial"?
+      "partial":(s.status==="failed"?"failed":"neutral"));
+    const extra = [];
+    if(s.prompt) extra.push(`<details class="extra"><summary>输入 Prompt
+      <span class="tiny">${s.prompt.length} chars</span></summary>
+      <button class="copy">复制</button><pre class="prompt">${esc(s.prompt)}</pre></details>`);
+    if(s.raw) extra.push(`<details class="extra"><summary>模型原始响应</summary>
+      <pre>${esc(s.raw)}</pre></details>`);
+    if(s.usage && Object.keys(s.usage).length)
+      extra.push(`<details class="extra"><summary>usage</summary>
+        <pre>${esc(pretty(s.usage))}</pre></details>`);
+    const compet = (s.competitors||[]).length
+      ? `<span class="compet" title="${esc(s.competitors.join(" · "))}">
+         竞品/来源: ${esc(s.competitors.slice(0,2).join(" · "))}</span>` : "";
+    return `<details class="step" ${s.i<=1?"open":""}>
+      <summary><span class="idx">${String(s.i).padStart(2,"0")}</span>
+        <span class="node">${esc(s.node)}</span>
+        <span class="tool" title="${esc(s.tool)}">${esc(s.tool)}</span>
+        ${compet}
+        <span class="ms">${(s.ms||0).toFixed(1)} ms</span>
+        <span class="st ${st}">${esc(s.status)}</span></summary>
+      <div class="stepbody">
+        <div class="io">
+          <div><h4>输入</h4><pre>${esc(pretty(s.input))}</pre></div>
+          <div><h4>输出</h4><pre>${esc(pretty(s.output))}</pre></div>
+        </div>
+        ${extra.join("")}
+      </div></details>`;
+  }).join("");
+}
+function renderEvidence(evs){
+  if(!evs.length) return '<div class="tiny">无证据（可能走了纯表格捷径或 LLM 不可用）</div>';
+  return evs.map(e => `<div class="ev ${e.used?"used":""}">
+    <div class="top"><span class="tag">${esc(e.tag)}</span>
+      <span class="meta">${esc(e.doc_title||e.doc_id)} · p${esc(e.page)} ·
+        ${esc(e.section_id||"")} · ${esc(e.verification||"")}</span>
+      <span class="st ${e.used?"ok":"neutral"}" style="margin-left:auto">
+        ${e.used?"正文已引用":"候选未被引用"}</span></div>
+    <div class="claim">${esc(e.claim)}</div>
+    <div class="quote">quote: ${esc(e.quote)}</div>
+    <details class="extra"><summary>上下文 / block</summary>
+      <pre>${esc(e.context||"")}\n\nblock_id=${esc(e.block_id)}
+evidence_id=${esc(e.evidence_id)}</pre></details>
+  </div>`).join("");
+}
+function renderCalc(cs){
+  if(!cs.length) return '<div class="tiny">主模型没有请求计算（llm_plan 判断无需 DuckDB）。</div>';
+  return cs.map(c => `<div class="calc">
+    <div class="top"><span class="tag c">${esc(c.id)}</span>
+      <span class="meta">${esc(c.tool)}</span>
+      <span class="st ${c.ok?"ok":"failed"}" style="margin-left:auto">
+        ${c.ok?"ok":"failed"}</span></div>
+    <div class="expr">${esc(c.expression||c.error||"")}</div>
+    ${c.value!=null?`<div class="meta">value = <b>${esc(c.value)}</b></div>`:""}
+    ${c.source?`<div class="meta">source: ${esc(JSON.stringify(c.source))}</div>`:""}
+    <details class="extra"><summary>请求 / 操作数 / 结果</summary>
+      <pre>${esc(pretty({request:c.request, operands:c.operands,
+        result:c.result, source:c.source, error:c.error}))}</pre></details>
+  </div>`).join("");
+}
+function toast(msg, err){
+  $("askHint").textContent = msg;
+  $("askHint").style.color = err ? "var(--bad)" : "var(--dim)";
+}
+
+/* ---------- init ---------- */
+renderFlow();
+loadSessions();
+</script>
+</body>
+</html>

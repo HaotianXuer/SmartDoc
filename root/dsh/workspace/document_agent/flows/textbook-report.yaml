@@ -1,0 +1,14 @@
+flow_id: textbook-report
+domain: textbook
+function: report
+description: 教科书报告：按章/节抽取要点与定义，保留原始图表。
+nodes:
+  - {id: generate, op: report.generate}
+  - {id: verify, op: provenance.verify, needs: [generate]}
+options:
+  skip_sections: ["^index$", "^索引$", "^习题答案$", "^appendix$", "^附录$"]
+  max_sections: 14
+  section_tokens: 6000
+  min_section_tokens: 30
+  verify: true
+metrics: [citation_coverage, quote_integrity, sections_with_claims, claims_dropped, seconds]

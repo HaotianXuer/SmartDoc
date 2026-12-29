@@ -1,0 +1,10 @@
+flow_id: paper-graph
+domain: paper
+function: graph
+description: 论文知识图谱：章节骨架、定义、表格事实与交叉引用；可选小模型实体关系增强。
+nodes:
+  - {id: graph, op: graph.build, config: {llm_sections: 6, profile: small}}
+options:
+  llm_sections: 6
+  profile: small
+metrics: [node_total, edge_total, entities, relations, rejected]

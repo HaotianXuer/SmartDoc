@@ -1,0 +1,14 @@
+flow_id: paper-report
+domain: paper
+function: report
+description: 论文报告：按章节抽取带原文引文的结论，保留原始表格，生成可溯源 Markdown。
+nodes:
+  - {id: generate, op: report.generate}
+  - {id: verify, op: provenance.verify, needs: [generate]}
+options:
+  skip_sections: ["^references$", "^bibliography$", "^acknowledg", "^appendix$", "^附录$", "参考文献"]
+  max_sections: 12
+  section_tokens: 6000
+  min_section_tokens: 30
+  verify: true
+metrics: [citation_coverage, quote_integrity, sections_with_claims, claims_dropped, seconds]
