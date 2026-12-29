@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import docpack  # noqa: E402
 import subagents  # noqa: E402
 
-CORPUS = Path("/home/sxz/agent/DSH/workspace/corpus-wide")
+CORPUS = Path("/home/user/agent/DSH/workspace/corpus-wide")
 URL = "http://127.0.0.1:8006/v1/chat/completions"
 KEY = "REPLACE_MODEL_KEY"
 MODEL = "Qwen3.5-35B-A3B-INT8"

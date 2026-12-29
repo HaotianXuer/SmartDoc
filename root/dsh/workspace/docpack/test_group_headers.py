@@ -11,7 +11,7 @@ from pathlib import Path
 
 import docpack
 
-CORPUS = Path("/home/sxz/agent/DSH/workspace/paperweave-trial")
+CORPUS = Path("/home/user/agent/DSH/workspace/paperweave-trial")
 
 TOTAL_LOSS = (
     '<table><tr><td colspan="4"></td><td colspan="5"></td></tr>'

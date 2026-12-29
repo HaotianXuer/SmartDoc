@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Offline regression tests for the docpack prototype.
 
-Run: /home/sxz/miniconda3/envs/sxz_C/bin/python -m unittest -v test_docpack
+Run: /home/user/miniconda3/envs/dev/bin/python -m unittest -v test_docpack
 """
 
 from pathlib import Path
@@ -9,7 +9,7 @@ import unittest
 
 import docpack
 
-CORPUS = Path("/home/sxz/agent/DSH/workspace/paperweave-trial")
+CORPUS = Path("/home/user/agent/DSH/workspace/paperweave-trial")
 SURVEY = "doc_fc01521f4d4724ba"
 Q_MOT20 = "OC-SORT 和 ByteTrack 在 MOT20 上的 HOTA、MOTA 分别是多少？"
 # The corpus now holds several papers. A budgeted pack answers a question about
@@ -35,7 +35,7 @@ class FigureGrounding(unittest.TestCase):
     def test_named_figure_carries_its_crop(self):
         pack = docpack.build_pack(
             CORPUS, "图 1 的 TBD 跟踪框架中包含哪些 Kalman 更新策略？", 8000,
-            docpack.Counter("/home/sxz/agent/models/Qwen3.5-35B-A3B"), docs=[SURVEY])
+            docpack.Counter("/home/user/agent/models/Qwen3.5-35B-A3B"), docs=[SURVEY])
         figures = [(i.reason, i.block) for i in pack.items if i.block.type == "image"]
         self.assertTrue(figures, "figure block was not packed")
         reason, block = figures[0]
@@ -53,7 +53,7 @@ class FigureGrounding(unittest.TestCase):
     def test_unnamed_figure_does_not_jump_the_queue(self):
         pack = docpack.build_pack(
             CORPUS, "OC-SORT 在 MOT20 上的 HOTA 是多少？", 8000,
-            docpack.Counter("/home/sxz/agent/models/Qwen3.5-35B-A3B"), docs=[OC_SORT])
+            docpack.Counter("/home/user/agent/models/Qwen3.5-35B-A3B"), docs=[OC_SORT])
         self.assertNotIn("figure-anchor", {i.reason for i in pack.items})
 
 
@@ -378,7 +378,7 @@ class VisualBlocksAreIndexable(unittest.TestCase):
     vlm_caption.py never reached any pack even though the PNG existed.
     """
 
-    CORPUS = Path("/home/sxz/agent/DSH/workspace/corpus-wide")
+    CORPUS = Path("/home/user/agent/DSH/workspace/corpus-wide")
 
     @unittest.skipUnless((CORPUS / "indexes" / "search.sqlite3").exists(),
                          "wide corpus not present")

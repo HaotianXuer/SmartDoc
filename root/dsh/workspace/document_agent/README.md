@@ -4,14 +4,14 @@ DSH 工作区的全文阅读服务。PaperWeave 原文块与原生图表资产�
 
 ## 启动
 
-在 `/home/sxz/agent/DSH/workspace` 下执行。需要 Python 3.11+、PaperWeave 和 MinerU CLI、目标模型 tokenizer 以及兼容的常驻推理服务。开发机可使用 `sxz_C` Python。应用依赖执行 `python -m pip install -r document_agent/requirements.txt`，模型权重由独立服务管理。
+在 `/home/user/agent/DSH/workspace` 下执行。需要 Python 3.11+、PaperWeave 和 MinerU CLI、目标模型 tokenizer 以及兼容的常驻推理服务。开发机可使用 `dev` Python。应用依赖执行 `python -m pip install -r document_agent/requirements.txt`，模型权重由独立服务管理。
 
-使用 [配置模板](config.example.toml)。以下为开发机路径。开发机的 PaperWeave CLI 需要在 parser 配置中设置 `parser_library_path = "/home/sxz/miniconda3/envs/sxz_C/lib"`。部署到目标 A800 时，按实际模型限制、量化配置、解析器路径和评测结果修改配置。
+使用 [配置模板](config.example.toml)。以下为开发机路径。开发机的 PaperWeave CLI 需要在 parser 配置中设置 `parser_library_path = "/home/user/miniconda3/envs/dev/lib"`。部署到目标 A800 时，按实际模型限制、量化配置、解析器路径和评测结果修改配置。
 
 ```bash
 export DOCUMENT_MODEL_ENDPOINT='http://127.0.0.1:8006'
 export DOCUMENT_MODEL_ID='Qwen3.5-35B-A3B-INT8'
-export DOCUMENT_TOKENIZER_PATH='/home/sxz/models/qwen3.5-35b-a3b-int8-w8a8'
+export DOCUMENT_TOKENIZER_PATH='/home/user/models/qwen3.5-35b-a3b-int8-w8a8'
 export DOCUMENT_PAPERWEAVE='/tmp/paperweave-trial.9XnSqbKm/venv/bin/paperweave'
 export DOCUMENT_MINERU='/tmp/paperweave-trial.9XnSqbKm/venv/bin/mineru'
 ```

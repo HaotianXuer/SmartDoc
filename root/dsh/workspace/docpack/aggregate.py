@@ -36,7 +36,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import docpack  # noqa: E402
 
-DEFAULT_CORPUS = Path("/home/sxz/agent/DSH/workspace/paperweave-trial")
+DEFAULT_CORPUS = Path("/home/user/agent/DSH/workspace/paperweave-trial")
 SUPERLATIVE = re.compile(r"最高|最大|最低|最小|\bmax(?:imum)?\b|\bmin(?:imum)?\b|\bbest\b|\bworst\b",
                          re.I)
 DESCENDING = re.compile(r"最高|最大|\bmax(?:imum)?\b|\bbest\b", re.I)

@@ -49,7 +49,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import docindex  # noqa: E402
 import docpack  # noqa: E402
 
-DEFAULT_CORPUS = Path("/home/sxz/agent/DSH/workspace/paperweave-trial")
+DEFAULT_CORPUS = Path("/home/user/agent/DSH/workspace/paperweave-trial")
 URL = "http://127.0.0.1:8006/v1/chat/completions"
 KEY = "REPLACE_MODEL_KEY"
 MODEL = "Qwen3.5-35B-A3B-INT8"

@@ -2,8 +2,8 @@
 # combine_agent 一键启动
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-PY="${PY:-/home/sxz/miniconda3/envs/sxz_C/bin/python}"
-CORPUS="${COMBINE_CORPUS:-/home/sxz/agent/DSH/workspace/paperweave-trial}"
+PY="${PY:-/home/user/miniconda3/envs/dev/bin/python}"
+CORPUS="${COMBINE_CORPUS:-/home/user/agent/DSH/workspace/paperweave-trial}"
 DOC="${COMBINE_DOC:-doc_2b5453384ed60b6e}"
 DENSE="${COMBINE_DENSE:-off}"
 cd "$HERE/.."

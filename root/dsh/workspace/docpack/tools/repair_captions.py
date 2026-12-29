@@ -41,7 +41,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-DEFAULT_CORPUS = Path("/home/sxz/agent/DSH/workspace/corpus-wide")
+DEFAULT_CORPUS = Path("/home/user/agent/DSH/workspace/corpus-wide")
 CAPTION = re.compile(r"((?:TABLE|Table|Tab\.)\s*(?:\d+|[IVXLC]+|[A-Z]\d+))\s*[.:]")
 MAX_GAP = 95.0
 

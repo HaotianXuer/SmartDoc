@@ -30,7 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-DEFAULT_CORPUS = Path("/home/sxz/agent/DSH/workspace/paperweave-trial")
+DEFAULT_CORPUS = Path("/home/user/agent/DSH/workspace/paperweave-trial")
 
 
 def read_jsonl(path: Path) -> list[dict]:

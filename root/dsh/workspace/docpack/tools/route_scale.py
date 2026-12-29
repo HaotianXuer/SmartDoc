@@ -37,7 +37,7 @@ import docindex  # noqa: E402
 import docpack  # noqa: E402
 import hybrid  # noqa: E402
 
-CORPUS = Path("/home/sxz/agent/DSH/workspace/corpus-wide")
+CORPUS = Path("/home/user/agent/DSH/workspace/corpus-wide")
 MARGIN, FLOOR = 0.6, 2.0
 SCALES = (6, 12, 30, 60, 120)
 

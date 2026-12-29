@@ -1,9 +1,9 @@
 import json, sys, urllib.request, re
-sys.path.insert(0,'/home/sxz/agent/DSH/workspace/docpack')
+sys.path.insert(0,'/home/user/agent/DSH/workspace/docpack')
 import docpack
 from pathlib import Path
 
-CORPUS=Path('/home/sxz/agent/DSH/workspace/paperweave-trial')
+CORPUS=Path('/home/user/agent/DSH/workspace/paperweave-trial')
 
 def ask(prompt, max_tokens=900):
     req=urllib.request.Request('http://127.0.0.1:8005/v1/chat/completions',
@@ -34,6 +34,6 @@ for q, docs, needles in CASES:
                      "needles_expected":needles,"needles_found":hits,"ok":len(hits)==len(needles),
                      "finish":fin,"answer":ans[:400]})
         print(f"{mode:6s} {q[:22]:22s} blocks={len(pack.items):3d} found={hits}/{needles} {fin}",flush=True)
-json.dump(rows,open('/home/sxz/agent/DSH/workspace/docpack/out/ab_retrieval.json','w'),ensure_ascii=False,indent=2)
+json.dump(rows,open('/home/user/agent/DSH/workspace/docpack/out/ab_retrieval.json','w'),ensure_ascii=False,indent=2)
 print()
 print(f"bm25 ok={sum(1 for r in rows if r['mode']=='bm25' and r['ok'])}/4  hybrid ok={sum(1 for r in rows if r['mode']=='hybrid' and r['ok'])}/4")

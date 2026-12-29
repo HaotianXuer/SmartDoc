@@ -28,10 +28,10 @@ import sys
 import time
 from pathlib import Path
 
-DEFAULT_CORPUS = Path("/home/sxz/agent/DSH/workspace/paperweave-trial")
+DEFAULT_CORPUS = Path("/home/user/agent/DSH/workspace/paperweave-trial")
 DEFAULT_MODEL = "/data/zt/models/Qwen2.5-VL-7B-Instruct"
 DEFAULT_PORT = 8011
-VLLM = "/home/sxz/miniconda3/envs/sxz_C/bin/vllm"
+VLLM = "/home/user/miniconda3/envs/dev/bin/vllm"
 
 PROMPT = """You are reading a figure from a multi-object tracking paper.
 Describe only what the image itself shows, in English, as 3-6 short factual
@@ -55,8 +55,8 @@ def start_server(model: str, port: int, gpu: str) -> subprocess.Popen:
     # the conda bin directory on PATH; inheriting only the caller's PATH made it
     # fail with "No such file or directory: 'ninja'".
     env = {**os.environ, "CUDA_VISIBLE_DEVICES": gpu,
-           "PATH": f"/home/sxz/miniconda3/envs/sxz_C/bin:{os.environ.get('PATH', '/usr/bin:/bin')}"}
-    log = open("/home/sxz/agent/logs/vlm_caption_server.log", "ab")
+           "PATH": f"/home/user/miniconda3/envs/dev/bin:{os.environ.get('PATH', '/usr/bin:/bin')}"}
+    log = open("/home/user/agent/logs/vlm_caption_server.log", "ab")
     return subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, env=env, start_new_session=True)
 
 

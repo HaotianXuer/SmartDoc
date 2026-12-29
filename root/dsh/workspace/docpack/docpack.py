@@ -25,8 +25,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Iterable, Sequence
 
-DEFAULT_CORPUS = Path("/home/sxz/agent/DSH/workspace/paperweave-trial")
-DEFAULT_TOKENIZER = "/home/sxz/agent/models/Qwen3.5-35B-A3B"
+DEFAULT_CORPUS = Path("/home/user/agent/DSH/workspace/paperweave-trial")
+DEFAULT_TOKENIZER = "/home/user/agent/models/Qwen3.5-35B-A3B"
 
 STOP = set("""a an the of for and or to in on at by with from as is are was were be been
 this that these those we our it its their they them than then which who whom whose

@@ -4,10 +4,10 @@ Questions are generated from caption-derived Chinese phrases only, so no
 hand-picked gold and no English sentence copied from the table.
 """
 import json,sys
-sys.path.insert(0,'/home/sxz/agent/DSH/workspace/docpack')
+sys.path.insert(0,'/home/user/agent/DSH/workspace/docpack')
 import docpack
 from pathlib import Path
-C=Path('/home/sxz/agent/DSH/workspace/paperweave-trial')
+C=Path('/home/user/agent/DSH/workspace/paperweave-trial')
 blocks=docpack.load_corpus(C)
 tables=[b for b in blocks if b.type=='table' and docpack.numeric_cells(b.text)]
 cnt=docpack.Counter(docpack.DEFAULT_TOKENIZER)
@@ -40,7 +40,7 @@ for t in tables:
         rec[name]={'hit':t.block_id in ids,
                    'rank':ids.index(t.block_id)+1 if t.block_id in ids else None}
     rows.append({'table':t.cite,'q':q,'modes':rec})
-json.dump(rows,open('/home/sxz/agent/DSH/workspace/docpack/out/ab_tables_zh_rewrite_v2.json','w'),
+json.dump(rows,open('/home/user/agent/DSH/workspace/docpack/out/ab_tables_zh_rewrite_v2.json','w'),
           ensure_ascii=False,indent=2)
 for name,_,_ in MODES:
     hit=sum(1 for r in rows if r['modes'][name]['hit'])

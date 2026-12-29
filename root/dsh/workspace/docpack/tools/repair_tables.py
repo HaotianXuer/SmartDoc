@@ -48,7 +48,7 @@ else:
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     import docpack
 
-DEFAULT_CORPUS = Path("/home/sxz/agent/DSH/workspace/paperweave-trial")
+DEFAULT_CORPUS = Path("/home/user/agent/DSH/workspace/paperweave-trial")
 NUM = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?(?![\w.])")
 METRICISH = re.compile(
     r"(?i)HOTA|MOTA|IDF1|AssA|AssR|DetA|MOTP|mAP|FPS|Hz|FP|FN|IDs|IDSW|Frag|MT|ML|"

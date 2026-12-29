@@ -5,7 +5,7 @@
 PaperWeave + PaddleOCR-VL 解析出的 `blocks.jsonl`），报告/上传/页面资产仍走
 `document_agent`（`127.0.0.1:8791`，workspace `web`）。对外经 AutoDL 端口 **6008**：
 
-    https://uu114338-gkrn4vuitiri70jvziuwgvdysldwpje3-85uh-429f3057.weste.seetacloud.com:8443/
+    https://YOUR-PUBLIC-HOST.weste.seetacloud.com:8443/
 
 本机（容器内）`http://127.0.0.1:6008/`。
 
@@ -102,7 +102,7 @@ PaperWeave + PaddleOCR-VL 解析出的 `blocks.jsonl`），报告/上传/页面�
 ## 运维
 
 ```bash
-ssh -p 19530 root@connect.weste.seetacloud.com
+ssh -p 19530 root@YOUR-HOST.weste.seetacloud.com
 p=$(pgrep -f '^/root/dsh/venv/bin/python server.py$'); [ -n "$p" ] && kill -TERM $p
 setsid nohup /root/dsh/run_docui_v2.sh >>/root/logs/docui-v2.log 2>&1 </dev/null &
 curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:6008/

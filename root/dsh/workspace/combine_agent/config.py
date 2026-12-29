@@ -16,16 +16,16 @@ REPORTS = ROOT / "reports"
 
 # 测试语料：PaperWeave 已解析的 3 篇 MOT 论文（含 734 blocks、109 张表）
 DEFAULT_CORPUS = Path(os.environ.get(
-    "COMBINE_CORPUS", "/home/sxz/agent/DSH/workspace/paperweave-trial"))
+    "COMBINE_CORPUS", "/home/user/agent/DSH/workspace/paperweave-trial"))
 
-DOC_TOOLKIT = Path("/home/sxz/agent/DSH/doc_toolkit")
+DOC_TOOLKIT = Path("/home/user/agent/DSH/doc_toolkit")
 MODELS = Path(os.environ.get("COMBINE_MODELS", str(DOC_TOOLKIT / "models")))
 MINICHECK_VENDOR = DOC_TOOLKIT / "vendor" / "MiniCheck"
 MINICHECK_MODEL = MODELS / "MiniCheck-Flan-T5-Large"
 NLI_MODEL = MODELS / "mDeBERTa-v3-base-mnli-xnli"
 BGE_M3 = Path(os.environ.get("COMBINE_BGE_M3", "/data/zt/models/BAAI_bge-m3"))
 TOKENIZER_JSON = Path(os.environ.get(
-    "COMBINE_TOKENIZER", "/home/sxz/models/Qwen3.6-27B/tokenizer.json"))
+    "COMBINE_TOKENIZER", "/home/user/models/Qwen3.6-27B/tokenizer.json"))
 
 
 @dataclass

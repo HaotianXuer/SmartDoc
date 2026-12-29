@@ -37,6 +37,6 @@ mineru = "${DOCUMENT_MINERU}"
 parser_device = "cpu"
 parser_timeout = 1800
 # PaperWeave under the development Conda environment needs its C++ runtime.
-# parser_library_path = "/home/sxz/miniconda3/envs/sxz_C/lib"
+# parser_library_path = "/home/user/miniconda3/envs/dev/lib"
 # Set when running MinerU on a GPU other than the active inference GPU.
 # parser_visible_devices = "1"

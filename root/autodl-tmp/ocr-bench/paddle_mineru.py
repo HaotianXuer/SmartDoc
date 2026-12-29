@@ -115,7 +115,7 @@ def build_pipeline(device: str, backend: str, server_url: str):
     from paddleocr import PaddleOCRVL
 
     layout_dir = os.environ.get(
-        "PADDLE_MINERU_LAYOUT_DIR", "/home/sxz/.paddlex/official_models/PP-DocLayoutV4"
+        "PADDLE_MINERU_LAYOUT_DIR", "/home/user/.paddlex/official_models/PP-DocLayoutV4"
     )
     model_dir = os.environ.get(
         "PADDLE_MINERU_MODEL_DIR", str(HERE / "models" / "PaddleOCR-VL-1.8")

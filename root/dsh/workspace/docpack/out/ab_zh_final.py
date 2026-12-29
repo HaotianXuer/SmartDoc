@@ -16,10 +16,10 @@ Gold rules: every block must exist, and must contain the answer, not merely shar
 a topic. Rank is the position of the first gold block in the packed order.
 """
 import json,sys
-sys.path.insert(0,'/home/sxz/agent/DSH/workspace/docpack')
+sys.path.insert(0,'/home/user/agent/DSH/workspace/docpack')
 import docpack
 from pathlib import Path
-C=Path('/home/sxz/agent/DSH/workspace/paperweave-trial')
+C=Path('/home/user/agent/DSH/workspace/paperweave-trial')
 
 CASES=[
  ("多目标跟踪里，哪个方法在拥挤场景表现最好？","doc_2b5453384ed60b6e",
@@ -54,7 +54,7 @@ for q,doc,gold in CASES:
         rec[name]={'hit':hit,'of':len(gold),'rank':rank}
     rows.append({'q':q,'gold':gold,'modes':rec})
     print(f"{q[:22]:24s} "+"  ".join(f"{m}:{rec[m]['hit']}/{rec[m]['of']}@{rec[m]['rank']}" for m in rec),flush=True)
-json.dump(rows,open('/home/sxz/agent/DSH/workspace/docpack/out/ab_zh_final.json','w'),
+json.dump(rows,open('/home/user/agent/DSH/workspace/docpack/out/ab_zh_final.json','w'),
           ensure_ascii=False,indent=2)
 print()
 for name,_,_ in MODES:

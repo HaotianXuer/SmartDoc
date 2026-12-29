@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import docpack  # noqa: E402
 import pymupdf  # noqa: E402
 
-CORPUS = Path("/home/sxz/agent/DSH/workspace/paperweave-trial")
+CORPUS = Path("/home/user/agent/DSH/workspace/paperweave-trial")
 LABELS = {
     "Observation-Centric_SORT_Rethinking_SORT_for_Robust_Multi-Object_Tracking.pdf": "P1_OCSORT",
     "CD-RMOT-Bench_Benchmarking_the_Cross-Domain_Referring_Multi-Object_Tracking.pdf": "P2_CDRMOT",

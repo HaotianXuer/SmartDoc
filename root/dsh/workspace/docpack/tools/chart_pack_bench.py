@@ -25,7 +25,7 @@ import docpack  # noqa: E402
 TEXT_URL = "http://127.0.0.1:8006/v1/chat/completions"
 TEXT_MODEL = "Qwen3.5-35B-A3B-INT8"
 KEY = "REPLACE_MODEL_KEY"
-CORPUS = Path("/home/sxz/agent/DSH/workspace/corpus-wide")
+CORPUS = Path("/home/user/agent/DSH/workspace/corpus-wide")
 
 # `want` are the gridline values; `tol` accepts a gridline read against the
 # original table value (measured: mean 0.33, max 1.7 on the MOT20 panel).

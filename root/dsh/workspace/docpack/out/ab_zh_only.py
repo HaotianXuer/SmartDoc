@@ -3,10 +3,10 @@
 BM25 has literally nothing to match; this isolates pure cross-lingual recall.
 """
 import json,sys
-sys.path.insert(0,'/home/sxz/agent/DSH/workspace/docpack')
+sys.path.insert(0,'/home/user/agent/DSH/workspace/docpack')
 import docpack
 from pathlib import Path
-C=Path('/home/sxz/agent/DSH/workspace/paperweave-trial')
+C=Path('/home/user/agent/DSH/workspace/paperweave-trial')
 CASES=[
  ("多目标跟踪里，哪个方法在拥挤场景表现最好？",'doc_2b5453384ed60b6e',['blk_3bcd5a3fa117584e98b3']),
  ("这个基准一共包含多少段视频和多少个标注框？",'doc_3c9458961a9960ef',['blk_402d10bfdc8c81bf191e','blk_402d10bfdc0c81bf191e']),
@@ -28,7 +28,7 @@ for q,doc,gold in CASES:
         rec[mode]={'hit':hit,'of':len(gold),'rank':rank}
     rows.append({'q':q,'gold':gold,'modes':rec})
     print(f"{q[:20]:22s} "+"  ".join(f"{m}:{rec[m]['hit']}/{rec[m]['of']}@{rec[m]['rank']}" for m in rec),flush=True)
-json.dump(rows,open('/home/sxz/agent/DSH/workspace/docpack/out/ab_zh_only.json','w'),ensure_ascii=False,indent=2)
+json.dump(rows,open('/home/user/agent/DSH/workspace/docpack/out/ab_zh_only.json','w'),ensure_ascii=False,indent=2)
 print()
 for m in ('bm25','dense','hybrid'):
     full=sum(1 for r in rows if r['modes'][m]['hit']==r['modes'][m]['of'])

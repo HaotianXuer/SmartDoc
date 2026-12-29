@@ -10,7 +10,7 @@ from pathlib import Path
 
 import docpack
 
-CORPUS = Path("/home/sxz/agent/DSH/workspace/paperweave-trial")
+CORPUS = Path("/home/user/agent/DSH/workspace/paperweave-trial")
 OC_SORT = "doc_2b5453384ed60b6e"   # Table 1..7
 CD_RMOT = "doc_3c9458961a9960ef"   # Table 1..6
 SURVEY = "doc_fc01521f4d4724ba"    # Table 1..16

@@ -6,11 +6,11 @@ with NO verbatim English sentence from the table. Then measure recall of the
 table block under each retriever. No hand-picked gold, no model in the loop.
 """
 import json,sys
-sys.path.insert(0,'/home/sxz/agent/DSH/workspace/docpack')
+sys.path.insert(0,'/home/user/agent/DSH/workspace/docpack')
 import docpack, hybrid
 from pathlib import Path
 
-C=Path('/home/sxz/agent/DSH/workspace/paperweave-trial')
+C=Path('/home/user/agent/DSH/workspace/paperweave-trial')
 blocks=docpack.load_corpus(C)
 tables=[b for b in blocks if b.type=='table' and docpack.numeric_cells(b.text)]
 cnt=docpack.Counter(docpack.DEFAULT_TOKENIZER)
@@ -45,7 +45,7 @@ for t in tables:
         rec[mode]={'hit':t.block_id in ids,
                    'rank':ids.index(t.block_id)+1 if t.block_id in ids else None}
     rows.append({'table':t.cite,'q':q,'modes':rec})
-json.dump(rows,open('/home/sxz/agent/DSH/workspace/docpack/out/ab_tables_zh.json','w'),ensure_ascii=False,indent=2)
+json.dump(rows,open('/home/user/agent/DSH/workspace/docpack/out/ab_tables_zh.json','w'),ensure_ascii=False,indent=2)
 for m in ('bm25','dense','hybrid'):
     hit=sum(1 for r in rows if r['modes'][m]['hit'])
     ranks=[r['modes'][m]['rank'] for r in rows if r['modes'][m]['rank']]

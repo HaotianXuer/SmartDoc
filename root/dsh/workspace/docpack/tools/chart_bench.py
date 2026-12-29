@@ -41,7 +41,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import docpack  # noqa: E402
 
-CORPUS = Path("/home/sxz/agent/DSH/workspace/corpus-wide")
+CORPUS = Path("/home/user/agent/DSH/workspace/corpus-wide")
 TEXT_URL = "http://127.0.0.1:8006/v1/chat/completions"
 TEXT_MODEL = "Qwen3.5-35B-A3B-INT8"
 VL_URL = "http://127.0.0.1:8011/v1/chat/completions"

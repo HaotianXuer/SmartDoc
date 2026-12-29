@@ -5,11 +5,11 @@ The earlier numbers mixed two failures: "retriever never found the table" and
 by asking for the table's rank in the full fused ordering.
 """
 import json,sys,sqlite3
-sys.path.insert(0,'/home/sxz/agent/DSH/workspace/docpack')
+sys.path.insert(0,'/home/user/agent/DSH/workspace/docpack')
 import docpack, hybrid
 from pathlib import Path
 
-C=Path('/home/sxz/agent/DSH/workspace/paperweave-trial')
+C=Path('/home/user/agent/DSH/workspace/paperweave-trial')
 blocks=docpack.load_corpus(C); by={b.block_id:b for b in blocks}
 conn=sqlite3.connect(C/'indexes'/'search.sqlite3')
 
@@ -33,7 +33,7 @@ def rerank(q, cand, topn=60):
     d=idx.search(eng,k=len(sub))
     return list(d)
 
-sys.path.insert(0,'/home/sxz/agent/DSH/workspace/docpack/out')
+sys.path.insert(0,'/home/user/agent/DSH/workspace/docpack/out')
 from ab_tables_zh import tables as _  # noqa - not importable; rebuilt below
 
 CASES=[]
@@ -66,4 +66,4 @@ def summarize(xs):
     return f"recall@60={sum(1 for x in xs if x and x<=60)}/{n}  recall@200={sum(1 for x in xs if x and x<=200)}/{n}  medrank={sorted(hit)[len(hit)//2] if hit else '-'}"
 print('--- table retrieval (29 tables, Chinese-only questions) ---')
 for m,v in res.items(): print(f"{m:20s} {summarize(v)}")
-json.dump(res,open('/home/sxz/agent/DSH/workspace/docpack/out/retrieval_rank.json','w'),indent=2)
+json.dump(res,open('/home/user/agent/DSH/workspace/docpack/out/retrieval_rank.json','w'),indent=2)

@@ -40,7 +40,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import docpack  # noqa: E402
 
-DEFAULT_CORPUS = Path("/home/sxz/agent/DSH/workspace/paperweave-trial")
+DEFAULT_CORPUS = Path("/home/user/agent/DSH/workspace/paperweave-trial")
 HEAD = re.compile(r"^#{1,3}\s*(References|Bibliography|参考文献)\s*$", re.I | re.M)
 # Two numbering styles occur in the corpus. `[12] Author...` is the IEEE/arXiv
 # style; `12. Author...` (optionally `12)`) is the Springer/ECCV style that the

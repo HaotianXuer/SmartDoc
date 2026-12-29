@@ -22,7 +22,7 @@ import json
 import shutil
 from pathlib import Path
 
-DEFAULT_CORPUS = Path("/home/sxz/agent/DSH/workspace/paperweave-trial")
+DEFAULT_CORPUS = Path("/home/user/agent/DSH/workspace/paperweave-trial")
 # Render at 2x so small axis labels survive; wide figures then cost ~1 MP.
 ZOOM = 2.0
 # Pad the crop a little: MinerU bboxes are tight and clip axis ticks.

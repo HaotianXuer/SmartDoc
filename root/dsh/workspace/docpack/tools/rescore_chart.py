@@ -28,7 +28,7 @@ def main(argv=None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", type=Path, default=Path("out/chart_read_wide.json"))
     ap.add_argument("--corpus", type=Path,
-                    default=Path("/home/sxz/agent/DSH/workspace/corpus-wide"))
+                    default=Path("/home/user/agent/DSH/workspace/corpus-wide"))
     ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--report", type=Path, default=Path("out/chart_rescore.json"))
     args = ap.parse_args(argv)

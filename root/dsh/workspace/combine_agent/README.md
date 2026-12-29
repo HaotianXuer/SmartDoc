@@ -20,7 +20,7 @@
 ## 一键运行
 
 ```bash
-cd /home/sxz/agent/DSH/workspace/combine_agent
+cd /home/user/agent/DSH/workspace/combine_agent
 ./run.sh                  # doctor + 自检 + 三个示例问题（默认 LLM 主答）
 ./run.sh doctor
 ./run.sh selftest --models both     # 连 MiniCheck + NLI 一起测（CPU）
@@ -67,9 +67,9 @@ ingest 白名单，但**不要**让模型拼长路径或 `bash cp`——长路�
 
 ```bash
 # 上传收件箱：把 PDF 放这里，然后让 harness 用 combine_ingest
-mkdir -p /home/sxz/agent/DSH/workspace/combine_agent/inbox
+mkdir -p /home/user/agent/DSH/workspace/combine_agent/inbox
 # 启一次 harness（web / headless 都会加载 mcp__combine__*）
-cd /home/sxz/agent/DSH && ./run_dsh_web.sh          # 或 ./run_dsh_headless.sh "问题"
+cd /home/user/agent/DSH && ./run_dsh_web.sh          # 或 ./run_dsh_headless.sh "问题"
 ```
 
 会话与语料落盘在 `harness_sessions/<session_id>/`（与 webdemo 的
@@ -119,10 +119,10 @@ DuckDB、LLM 主答与静态 demo 完全共用同一套逻辑。
 | OC-SORT + CD-RMOT（2 篇） | 779 blocks / 11 表 / 18.1 s | 对比评估数据集 | `succeeded`，两篇各 8 条证据，LLM 汇总 |
 | 测试 DOCX（含 1 表） | 5 blocks / 1 表 / 0.1 s | HOTA of Alpha on ToyBench | `succeeded`，61.2 `[C1]` |
 
-`run.sh` 固定用 `/home/sxz/miniconda3/envs/sxz_C/bin/python`（可用 `PY=` 覆盖）。
-说明：本机 `doc_toolkit/venv` 有 DuckDB 但没有 transformers；`sxz_C` 有
+`run.sh` 固定用 `/home/user/miniconda3/envs/dev/bin/python`（可用 `PY=` 覆盖）。
+说明：本机 `doc_toolkit/venv` 有 DuckDB 但没有 transformers；`dev` 有
 transformers/torch 但没有 DuckDB。因此这里把 DuckDB 2.0.1 复制进
-`vendor/`（同 Python 3.12），统一在 `sxz_C` 里跑。
+`vendor/`（同 Python 3.12），统一在 `dev` 里跑。
 
 ## 节点与工具
 

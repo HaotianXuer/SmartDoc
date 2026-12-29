@@ -42,10 +42,10 @@ INBOX = Path(os.environ.get("COMBINE_INBOX", str(ROOT / "inbox"))).resolve()
 # DSH 网页上传的附件按内容寻址存放在这里：v1/files/<前两位>/<sha256>/<原名>
 ATTACH_ROOT = Path(os.environ.get(
     "DSH_ATTACH_ROOT",
-    "/home/sxz/agent/DSH/home/attachments/v1/files")).resolve()
+    "/home/user/agent/DSH/home/attachments/v1/files")).resolve()
 INGEST_ROOTS = [Path(p).resolve() for p in os.environ.get(
     "COMBINE_INGEST_ROOTS",
-    f"{INBOX}:/home/sxz/agent/DSH/workspace:/home/sxz/agent/cc").split(":") if p]
+    f"{INBOX}:/home/user/agent/DSH/workspace:/home/user/agent/cc").split(":") if p]
 if ATTACH_ROOT not in INGEST_ROOTS:
     INGEST_ROOTS.append(ATTACH_ROOT)
 ALLOWED_SUFFIX = {".pdf", ".docx", ".txt", ".md"}
@@ -253,7 +253,7 @@ class Server:
             for raw in paths:
                 p = Path(str(raw)).expanduser()
                 if not p.is_absolute():
-                    base = Path("/home/sxz/agent/DSH/workspace")
+                    base = Path("/home/user/agent/DSH/workspace")
                     p = base / p
                 p = p.resolve()
                 if not _inside(p):

@@ -33,7 +33,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import docpack  # noqa: E402
 
-DEFAULT_CORPUS = Path("/home/sxz/agent/DSH/workspace/corpus-wide")
+DEFAULT_CORPUS = Path("/home/user/agent/DSH/workspace/corpus-wide")
 TOL = 1.5
 RATIO = 3.0
 

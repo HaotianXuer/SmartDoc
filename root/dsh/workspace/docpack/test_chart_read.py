@@ -119,7 +119,7 @@ class PackIntegration(unittest.TestCase):
     paper.
     """
 
-    CORPUS = Path("/home/sxz/agent/DSH/workspace/corpus-wide")
+    CORPUS = Path("/home/user/agent/DSH/workspace/corpus-wide")
     GOOD = "blk_23576f0261c30d235ca9"
     REJECTED = "blk_c0a6eda9117cfc88800c"
 
@@ -161,7 +161,7 @@ class TableCrossCheck(unittest.TestCase):
         import docpack
         self.docpack = docpack
         self.blocks = docpack.load_corpus(Path(
-            "/home/sxz/agent/DSH/workspace/corpus-wide"))
+            "/home/user/agent/DSH/workspace/corpus-wide"))
 
     def test_contradicting_points_are_rejected(self):
         import sys as _sys
@@ -231,7 +231,7 @@ class VerifyRegressions(unittest.TestCase):
         import docpack, verify_chart_read
         self.v = verify_chart_read
         self.blocks = docpack.load_corpus(Path(
-            "/home/sxz/agent/DSH/workspace/corpus-wide"))
+            "/home/user/agent/DSH/workspace/corpus-wide"))
 
     def test_log_axis_value_is_not_matched_by_absolute_tolerance(self):
         # 3e-7 vs the table's 0.64 differ by 0.64, which is inside 1.5. Both

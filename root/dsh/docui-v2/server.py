@@ -2,7 +2,7 @@
 """docui-v2 适配服务 —— 把 document_agent 的数据与流程接到 Demo V2 前端。
 
 监听 127.0.0.1:6008（AutoDL 把容器 6008 映射到
-https://uu114338-...-85uh-....seetacloud.com:8443）。
+https://YOUR-PUBLIC-HOST.weste.seetacloud.com:8443）。
 
 - 静态：同目录下的 index.html / app.js / i18n.js / styles.css / v2.css
 - 动态：/data.js 由真实文档库生成 DOCS / TASKS

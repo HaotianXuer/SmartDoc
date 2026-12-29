@@ -9,7 +9,7 @@ from pathlib import Path
 
 import aggregate
 
-CORPUS = Path("/home/sxz/agent/DSH/workspace/corpus-wide")
+CORPUS = Path("/home/user/agent/DSH/workspace/corpus-wide")
 
 
 @unittest.skipUnless((CORPUS / "indexes" / "search.sqlite3").exists(),

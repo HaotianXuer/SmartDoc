@@ -8,7 +8,7 @@
 ## 用法
 
 ```bash
-PY=/home/sxz/miniconda3/envs/sxz_C/bin/python
+PY=/home/user/miniconda3/envs/dev/bin/python
 PV=/tmp/paperweave-trial.9XnSqbKm/venv/bin/python   # 带 PyMuPDF / MinerU 的环境
 
 # 1) 生成一份证据包（按 Qwen tokenizer 精确计量）
@@ -75,7 +75,7 @@ $PY tools/attribute_chart_errors.py               # 65 张逐张归因（文本/
 `--wide-factor` 可调这个倍数。
 
 默认语料 `--corpus` 指向 `../paperweave-trial`，默认 tokenizer 指向
-`/home/sxz/agent/models/Qwen3.5-35B-A3B`（只读文件，不占 GPU）。
+`/home/user/agent/models/Qwen3.5-35B-A3B`（只读文件，不占 GPU）。
 
 ## 打包规则
 
@@ -397,7 +397,7 @@ FTS，必须显式重建那一行）。本次修了 3 张表，`test_group_heade
 | KV cache | `--kv-cache-dtype fp8` 可用 | 同左，需要 SM89+；A800 上改用 `auto`（bf16 KV） |
 | MTP | `num_speculative_tokens: 1`（模型只有 1 层 MTP） | 同 |
 
-权重：`/home/sxz/models/qwen3.5-35b-a3b-int8-w8a8`（38.4 GB，GPTQ W8A8，MTP 层保留 BF16）。
+权重：`/home/user/models/qwen3.5-35b-a3b-int8-w8a8`（38.4 GB，GPTQ W8A8，MTP 层保留 BF16）。
 
 ## 与子代理的衔接（已用同构装置实测）
 
@@ -517,7 +517,7 @@ $PV tools/make_scan_probe.py \
 `Table-ocr det/rec`），不需要额外参数。
 
 ```bash
-PATH=/home/sxz/miniconda3/envs/sxz_C/bin:$PATH CUDA_VISIBLE_DEVICES=2 \
+PATH=/home/user/miniconda3/envs/dev/bin:$PATH CUDA_VISIBLE_DEVICES=2 \
   /tmp/paperweave-trial.9XnSqbKm/venv/bin/paperweave run /tmp/scan_probe \
   --corpus /tmp/pw_scan_corpus --device gpu --backend pipeline --method auto \
   --semantic-provider deterministic \

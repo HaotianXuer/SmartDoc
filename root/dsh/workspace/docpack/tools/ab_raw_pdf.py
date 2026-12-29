@@ -34,9 +34,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import docpack  # noqa: E402
 import pymupdf  # noqa: E402
 
-PDF = Path("/home/sxz/agent/DSH/workspace/paperweave-trial/pdfs/"
+PDF = Path("/home/user/agent/DSH/workspace/paperweave-trial/pdfs/"
            "Observation-Centric_SORT_Rethinking_SORT_for_Robust_Multi-Object_Tracking.pdf")
-CORPUS = Path("/home/sxz/agent/DSH/workspace/paperweave-trial")
+CORPUS = Path("/home/user/agent/DSH/workspace/paperweave-trial")
 DOC = "doc_2b5453384ed60b6e"
 URL = "http://127.0.0.1:8006/v1/chat/completions"
 KEY = "REPLACE_MODEL_KEY"

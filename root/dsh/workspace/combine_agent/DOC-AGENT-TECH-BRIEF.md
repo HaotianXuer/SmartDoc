@@ -100,7 +100,7 @@
 | 视觉 token 上限 | 超过 248,000 视觉 token 的文档按面积等比缩放；≤100 页不缩放，155 页约缩到 1.6 MP |
 | 输出协议 | 模型只输出 `{"answer_pre": ..., "evidence_pages": [...]}`；Unanswerable 时证据页为空 |
 | 采样 | `temperature=0`、`top_p=1`、`seed=42`、`enable_thinking=false`、`max_tokens=2048` |
-| 判分 | 冻结的 `sxz_v4` 三分类（CORRECT / PARTIAL / WRONG），Qwen3.6-27B bf16 判分，greedy、`max_new_tokens=32`、thinking off |
+| 判分 | 冻结的 `grader_v4` 三分类（CORRECT / PARTIAL / WRONG），Qwen3.6-27B bf16 判分，greedy、`max_new_tokens=32`、thinking off |
 | 证据分 | E-Precision / E-Recall / E-F1 由确定性代码单独计算 |
 | 严格准确率 | **固定分母 220**：格式不合法、请求失败、缺失都留在分母里，按 Technical Failure 计，不算正确 |
 | 过滤后准确率 | 只对解析成合法 JSON 的行计分，分母是该模型的合法 JSON 数；**诊断口径，不是正式分** |

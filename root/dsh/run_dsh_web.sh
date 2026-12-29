@@ -9,7 +9,7 @@ source /root/dsh/env.sh
 : "${DSH_WEB_PORT:=16007}"
 : "${DSH_WEB_HOST:=127.0.0.1}"
 # AutoDL 公网映射域名（https 在网关终结，转发进来的 Host 被剥掉 :8443）
-: "${DSH_PUBLIC_HOST:=u114338-lggpixnr6uqwvdtyb5unknfbueiuepzu-85uh-429f3057.weste.seetacloud.com}"
+: "${DSH_PUBLIC_HOST:=YOUR-PUBLIC-HOST.weste.seetacloud.com}"
 cd "${DSH_WORKSPACE:-/root/dsh/workspace}"
 exec dsh web --no-open --port "$DSH_WEB_PORT" --host "$DSH_WEB_HOST" \
   --public-url "https://${DSH_PUBLIC_HOST}:8443/" \

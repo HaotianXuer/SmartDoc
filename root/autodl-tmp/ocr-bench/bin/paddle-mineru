@@ -6,5 +6,5 @@
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export CUDA_VISIBLE_DEVICES="${PADDLE_MINERU_CUDA_VISIBLE_DEVICES:-1}"
-PYTHON="${PADDLE_MINERU_PYTHON:-/home/sxz/agent/venvs/paddleocr-vl/bin/python}"
+PYTHON="${PADDLE_MINERU_PYTHON:-/home/user/agent/venvs/paddleocr-vl/bin/python}"
 exec "$PYTHON" "$here/../paddle_mineru.py" "$@"

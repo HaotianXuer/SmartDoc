@@ -31,7 +31,7 @@ import docpack  # noqa: E402
 import hybrid  # noqa: E402
 import subagents  # noqa: E402
 
-DEFAULT_CORPUS = Path("/home/sxz/agent/DSH/workspace/corpus-wide")
+DEFAULT_CORPUS = Path("/home/user/agent/DSH/workspace/corpus-wide")
 MARGIN = 0.6
 FLOOR = 2.0
 

@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import aggregate  # noqa: E402
 import docpack  # noqa: E402
 
-CORPUS = Path("/home/sxz/agent/DSH/workspace/corpus-wide")
+CORPUS = Path("/home/user/agent/DSH/workspace/corpus-wide")
 
 CASES = [
     {"q": "六篇论文里，MOT20 测试集上报告的最高 HOTA 是多少？",

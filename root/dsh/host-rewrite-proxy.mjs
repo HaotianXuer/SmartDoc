@@ -15,7 +15,7 @@ const LISTEN_HOST = process.env.DSH_FRONT_HOST || '127.0.0.1'
 const LISTEN_PORT = Number(process.env.DSH_FRONT_PORT || 6006)
 const UPSTREAM_HOST = process.env.DSH_UPSTREAM_HOST || '127.0.0.1'
 const UPSTREAM_PORT = Number(process.env.DSH_UPSTREAM_PORT || 16007)
-const HOST_HEADER = process.env.DSH_FRONT_HOST_HEADER || 'u114338-lggpixnr6uqwvdtyb5unknfbueiuepzu-85uh-429f3057.weste.seetacloud.com:8443'
+const HOST_HEADER = process.env.DSH_FRONT_HOST_HEADER || 'YOUR-PUBLIC-HOST.weste.seetacloud.com:8443'
 
 const DOCUI_ROOT = process.env.DOCUI_ROOT || '/root/dsh/docui'
 const DOCAPI_HOST = process.env.DOCAPI_HOST || '127.0.0.1'

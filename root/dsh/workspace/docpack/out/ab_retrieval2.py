@@ -1,8 +1,8 @@
 import json,sys
-sys.path.insert(0,'/home/sxz/agent/DSH/workspace/docpack')
+sys.path.insert(0,'/home/user/agent/DSH/workspace/docpack')
 import docpack, hybrid
 from pathlib import Path
-C=Path('/home/sxz/agent/DSH/workspace/paperweave-trial')
+C=Path('/home/user/agent/DSH/workspace/paperweave-trial')
 blocks=docpack.load_corpus(C); by={b.block_id:b for b in blocks}
 
 # Gold blocks found by grepping the corpus text, not by trusting a model.
@@ -36,7 +36,7 @@ for q,docs,gold in CASES:
         rec[mode]={'hit':len(hit),'of':len(gold),'first_rank':rank,'blocks':len(ids),'tokens':cnt(p.text)}
     rows.append({'q':q,'gold':gold,'modes':rec})
     print(f"{q[:24]:26s} " + "  ".join(f"{m}:{rec[m]['hit']}/{rec[m]['of']}@{rec[m]['first_rank']}" for m in rec),flush=True)
-json.dump(rows,open('/home/sxz/agent/DSH/workspace/docpack/out/ab_retrieval2.json','w'),ensure_ascii=False,indent=2)
+json.dump(rows,open('/home/user/agent/DSH/workspace/docpack/out/ab_retrieval2.json','w'),ensure_ascii=False,indent=2)
 for m in ('bm25','dense','hybrid'):
     full=sum(1 for r in rows if r['modes'][m]['hit']==r['modes'][m]['of'])
     part=sum(r['modes'][m]['hit'] for r in rows)
